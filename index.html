@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Rybakowa Estetycznie — gabinet kosmetologii w Bogatyni | Zapraszamy wkrótce</title>
+<meta name="description" content="Rybakowa Estetycznie — gabinet kosmetologii estetycznej w Bogatyni. Nowa strona już wkrótce. Zapisy: tel. 517 465 111, rezerwacja online na Wellmify.">
+<link rel="canonical" href="https://rybakowa-clinic.pl/">
+<meta property="og:title" content="Rybakowa Estetycznie — zapraszamy wkrótce">
+<meta property="og:description" content="Gabinet kosmetologii estetycznej w Bogatyni. Nowa strona już wkrótce.">
+<meta property="og:image" content="https://rybakowa-clinic.pl/gabinet.jpg">
+<meta property="og:url" content="https://rybakowa-clinic.pl/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2326221E'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%23E7AE1E'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#26221E; --ink-soft:#726A60; --line:#F1DFA8;
+    --gold:#E7AE1E; --gold-deep:#B9840F; --gold-pale:#FCF1CE; --cream:#FFFFFF;
+    --shadow:0 20px 50px -25px rgba(42,36,32,0.25);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0; height:100%;}
+  body{
+    background:var(--cream); color:var(--ink);
+    font-family:'Manrope', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .page{min-height:100vh; display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr);}
+  .content{display:flex; flex-direction:column; padding:36px clamp(24px,6vw,88px); min-height:100vh;}
+  .logo{font-family:'Fraunces', Georgia, serif; font-size:1.35rem; text-decoration:none;}
+  .logo em{font-style:italic; color:var(--gold);}
+  .main{flex:1; display:flex; flex-direction:column; justify-content:center; padding:56px 0 40px; max-width:560px;}
+  .eyebrow{
+    font-size:0.72rem; letter-spacing:0.22em; text-transform:uppercase;
+    color:var(--gold-deep); font-weight:700; margin:0 0 18px;
+  }
+  h1{
+    font-family:'Fraunces', Georgia, serif; font-weight:400; margin:0;
+    font-size:clamp(2.8rem, 6vw, 4.6rem); line-height:1.02; letter-spacing:-0.01em;
+  }
+  h1 em{font-style:italic; color:var(--gold-deep);}
+  .lede{margin:24px 0 0; font-size:1.05rem; line-height:1.75; color:var(--ink-soft); max-width:46ch;}
+  .rule{width:64px; height:2px; background:var(--gold); margin:34px 0;}
+  .contact{display:grid; gap:14px;}
+  .contact a, .contact span{display:flex; align-items:center; gap:14px; text-decoration:none; font-size:1rem; font-weight:600;}
+  .contact a:hover{color:var(--gold-deep);}
+  .contact svg{width:18px; height:18px; stroke:var(--gold-deep); flex:none;}
+  .cta{display:flex; flex-wrap:wrap; gap:14px; margin-top:36px;}
+  .btn-primary{
+    background:var(--gold); color:#2A2015; font-weight:700; font-size:0.86rem;
+    letter-spacing:0.03em; text-transform:uppercase; text-decoration:none;
+    padding:16px 28px; border-radius:2px; box-shadow:var(--shadow);
+    transition:transform 0.3s ease, background 0.3s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px); background:var(--gold-deep);}
+  .btn-ghost{
+    border:1px solid var(--line); color:var(--ink); text-decoration:none; font-weight:600;
+    font-size:0.86rem; padding:16px 24px; border-radius:2px; transition:border-color 0.3s ease, background 0.3s ease;
+  }
+  .btn-ghost:hover{border-color:var(--gold); background:var(--gold-pale);}
+  .foot{font-size:0.78rem; color:var(--ink-soft); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; border-top:1px solid var(--line); padding-top:20px;}
+  .visual{position:relative; overflow:hidden; background:var(--ink);}
+  .visual img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.92;}
+  .visual::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 55%, rgba(38,34,30,0.55));}
+  .badge{
+    position:absolute; left:28px; bottom:28px; z-index:1; color:#fff;
+    font-family:'Fraunces', Georgia, serif; font-style:italic; font-size:1.15rem;
+  }
+  .badge small{display:block; font-family:'Manrope', sans-serif; font-style:normal; font-size:0.7rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:6px;}
+  .fade{opacity:0; transform:translateY(14px); animation:in 0.9s cubic-bezier(.22,1,.36,1) forwards;}
+  .fade.d2{animation-delay:0.12s;} .fade.d3{animation-delay:0.24s;} .fade.d4{animation-delay:0.36s;}
+  @keyframes in{to{opacity:1; transform:none;}}
+  @media (prefers-reduced-motion: reduce){ .fade{animation:none; opacity:1; transform:none;} }
+  @media (max-width:860px){
+    .page{grid-template-columns:1fr;}
+    .visual{order:-1; height:42vh; min-height:260px;}
+    .content{min-height:auto; padding:28px 22px;}
+    .main{padding:36px 0 32px;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="content">
+    <a class="logo" href="/">Rybakowa <em>Estetycznie</em></a>
+
+    <main class="main">
+      <p class="eyebrow fade">Gabinet kosmetologii estetycznej · Bogatynia</p>
+      <h1 class="fade d2">Zapraszamy <em>wkrótce</em></h1>
+      <p class="lede fade d3">Przygotowujemy nową stronę gabinetu: z pełnym menu zabiegów, cennikiem i efektami przed i po. Do tego czasu chętnie odpowiem na pytania i umówię Cię na wizytę.</p>
+      <div class="rule fade d3"></div>
+      <div class="contact fade d4">
+        <a href="tel:+48517465111">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+          517 465 111
+        </a>
+        <a href="mailto:rybakowa.estetycznie@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>
+          rybakowa.estetycznie@gmail.com
+        </a>
+        <a href="https://www.instagram.com/rybakowa_estetycznie" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6"/></svg>
+          @rybakowa_estetycznie
+        </a>
+      </div>
+      <div class="cta fade d4">
+        <a class="btn-primary" href="https://wellmify.com/pl/bogatynia/rybakowa-estetycznie" target="_blank" rel="noopener">Umów wizytę online</a>
+        <a class="btn-ghost" href="tel:+48517465111">Zadzwoń</a>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <span>© 2026 Rybakowa Estetycznie · Bogatynia</span>
+      <span>Nowa strona w przygotowaniu</span>
+    </footer>
+  </div>
+
+  <div class="visual" aria-hidden="true">
+    <img src="gabinet.jpg" alt="">
+    <div class="badge"><small>Bogatynia</small>Estetyka bez pośpiechu</div>
+  </div>
+</div>
+</body>
+</html>

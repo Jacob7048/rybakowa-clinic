@@ -242,6 +242,34 @@ iframe#rFrame{width:100%;height:560px;border:1px solid var(--line);border-radius
   .head-tools{width:100%;justify-content:space-between;}
 }
 
+/* limit maili */
+.quota .q-top{display:flex;gap:12px;align-items:flex-start;}
+.quota .q-ico{width:38px;height:38px;border-radius:12px;background:var(--pale);color:var(--deep);display:flex;align-items:center;justify-content:center;flex:none;}
+.quota .q-num{display:flex;align-items:baseline;gap:8px;margin:4px 0 10px;}
+.quota .q-num b{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:2.3rem;line-height:1;}
+.quota .q-num span{color:var(--soft);font-size:.86rem;}
+.q-bar{height:10px;border-radius:999px;background:var(--line2);overflow:hidden;}
+.q-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#3BA56C,#7CCB9C);transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) both;transition:width .6s;}
+.q-bar i.mid{background:linear-gradient(90deg,var(--gold),#F0C75A);}
+.q-bar i.low{background:linear-gradient(90deg,var(--red),#E08A73);}
+.q-hint{font-size:.8rem;color:var(--soft);margin:10px 0 0;}
+/* newsletter */
+.tpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;}
+.tpl{border:1px solid var(--line);background:#FDFCFA;border-radius:14px;padding:12px;text-align:left;cursor:pointer;transition:border-color .15s, transform .15s, box-shadow .15s;}
+.tpl:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 18px -12px rgba(38,34,30,.3);}
+.tpl b{display:block;font-size:.86rem;}
+.tpl span{display:block;font-size:.74rem;color:var(--soft);margin-top:3px;line-height:1.35;}
+.tpl .em{font-size:1.2rem;display:block;margin-bottom:6px;}
+.tiny{font-size:.76rem;color:var(--mute);margin-top:6px;line-height:1.5;}
+.mail-frame{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#F7F4EE;}
+.mail-frame iframe{display:block;width:100%;height:620px;border:0;background:#F7F4EE;}
+.mail-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--soft);font-size:.88rem;background:#F7F4EE;}
+.hist{list-style:none;margin:0;padding:0;}
+.hist li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line2);font-size:.86rem;}
+.hist li:last-child{border-bottom:0;}
+.hist li .muted{color:var(--soft);font-size:.78rem;}
+.hist li b{white-space:nowrap;}
+
 /* ---------- animacje ---------- */
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985);}to{opacity:1;transform:none;}}
 @keyframes fade{from{opacity:0;}to{opacity:1;}}
@@ -301,6 +329,8 @@ iframe#rFrame{width:100%;height:560px;border:1px solid var(--line);border-radius
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
   <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M12 14l4-4M3.3 18a10 10 0 1 1 17.4 0"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
 </svg>
 
@@ -342,6 +372,7 @@ iframe#rFrame{width:100%;height:560px;border:1px solid var(--line);border-radius
     <nav class="menu">
       <button data-tab="stats" class="on"><svg class="i"><use href="#i-stats"/></svg>Statystyki</button>
       <button data-tab="rabaty"><svg class="i"><use href="#i-tag"/></svg>Rabaty</button>
+      <button data-tab="news"><svg class="i"><use href="#i-send"/></svg>Newsletter</button>
       <button data-tab="baza"><svg class="i"><use href="#i-users"/></svg>Baza klientek</button>
     </nav>
     <div class="side-foot">
@@ -457,6 +488,7 @@ iframe#rFrame{width:100%;height:560px;border:1px solid var(--line);border-radius
         </div>
 
         <div>
+          <div class="card quota" style="margin-bottom:16px"><div class="q-top"><span class="q-ico"><svg class="i"><use href="#i-gauge"/></svg></span><div><h2>Limit maili na dziś</h2><p class="sub q-sub">Google pozwala wysłać ok. 100 maili na dobę</p></div></div><div class="q-num"><b class="q-left">—</b><span class="q-of"></span></div><div class="q-bar"><i class="q-fill"></i></div><p class="q-hint"></p></div>
           <div class="card" style="margin-bottom:16px">
             <h2>Sprawdź kod</h2>
             <p class="sub">Klientka podaje kod przy wizycie: wpisz go i oznacz jako wykorzystany.</p>
@@ -467,6 +499,60 @@ iframe#rFrame{width:100%;height:560px;border:1px solid var(--line);border-radius
             <h2>Ostatnio wysłane</h2>
             <p class="sub">15 ostatnich kodów</p>
             <div class="scroll"><table><thead><tr><th>Kod</th><th>Dla kogo</th><th>Rabat</th><th>Status</th></tr></thead><tbody id="codesBody"></tbody></table></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- NEWSLETTER -->
+    <section id="tab-news" hidden>
+      <div class="page-head"><div><div class="eyebrow">Newsletter</div><h1>Napisz do klientek</h1></div></div>
+      <div class="grid g-2">
+        <div class="card">
+          <h2>Gotowe szablony</h2>
+          <p class="sub">Kliknij, żeby wstawić przykładową treść, a potem ją zmień. Wygląd maila jest już gotowy — wpisujesz tylko tekst.</p>
+          <div class="tpls" id="tpls"></div>
+
+          <div class="f" style="margin-top:18px"><label for="nSubject">Temat maila</label><input id="nSubject" maxlength="120" placeholder="np. Grudniowe nowości w gabinecie"></div>
+          <div class="row">
+            <div class="f"><label for="nEyebrow">Mały napis nad tytułem</label><input id="nEyebrow" maxlength="40" placeholder="Nowości z gabinetu"></div>
+            <div class="f"><label for="nButton">Przycisk w mailu</label><select id="nButton"><option value="booking">Umów wizytę online</option><option value="site">Zobacz stronę gabinetu</option><option value="none">Bez przycisku</option></select></div>
+          </div>
+          <div class="f"><label for="nTitle">Tytuł w mailu</label><input id="nTitle" maxlength="140" placeholder="np. Wolne terminy przed świętami"></div>
+          <div class="f"><label for="nBody">Treść</label><textarea id="nBody" rows="9" placeholder="Pisz jak do klientki. Pusta linia = nowy akapit."></textarea>
+            <div class="tiny">Pusta linia zaczyna nowy akapit. **tak** pogrubia tekst. Powitanie „Cześć Anna,” i podpis „Alicja” dodają się same.</div></div>
+
+          <div class="f"><label class="check"><input type="checkbox" id="nWithCode"> Dołącz kod rabatowy — każda osoba dostanie własny, jednorazowy kod</label></div>
+          <div id="nCodeBox" hidden>
+            <div class="row">
+              <div class="f"><label for="nValue">Rabat</label><input id="nValue" placeholder="np. 15% albo 50 zł">
+                <div class="chips"><button type="button" class="chip nchip" data-v="10%">10%</button><button type="button" class="chip nchip" data-v="15%">15%</button><button type="button" class="chip nchip" data-v="20%">20%</button><button type="button" class="chip nchip" data-v="50 zł">50 zł</button></div></div>
+              <div class="f"><label for="nWhat">Na co</label><select id="nWhat"></select></div>
+            </div>
+            <div class="row"><div class="f"><label for="nUntil">Ważny do</label><input id="nUntil" type="date"></div><div class="f"></div></div>
+          </div>
+
+          <div class="btns">
+            <button type="button" class="btn ghost" id="nPreview"><svg class="i"><use href="#i-eye"/></svg>Podgląd</button>
+            <button type="button" class="btn ghost" id="nTest"><svg class="i"><use href="#i-mail"/></svg>Wyślij test do siebie</button>
+            <button type="button" class="btn" id="nSend"><svg class="i"><use href="#i-send"/></svg><span id="nSendLabel">Wyślij do zapisanych</span></button>
+          </div>
+          <div id="nMsg" class="msg" hidden></div>
+          <p class="tiny" id="nDraft" style="margin-top:10px"></p>
+        </div>
+
+        <div>
+          <div class="card quota" style="margin-bottom:16px"><div class="q-top"><span class="q-ico"><svg class="i"><use href="#i-gauge"/></svg></span><div><h2>Limit maili na dziś</h2><p class="sub q-sub">Google pozwala wysłać ok. 100 maili na dobę</p></div></div><div class="q-num"><b class="q-left">—</b><span class="q-of"></span></div><div class="q-bar"><i class="q-fill"></i></div><p class="q-hint"></p></div>
+          <div class="card" style="margin-bottom:16px">
+            <h2>Podgląd maila</h2>
+            <p class="sub">Tak zobaczy go klientka (przykładowe imię: Anna)</p>
+            <div class="mail-frame"><iframe id="nFrame" title="Podgląd newslettera"></iframe><div class="mail-empty" id="nEmpty">Wpisz temat i treść, a potem kliknij „Podgląd”.</div></div>
+          </div>
+          <div class="card">
+            <h2>Wysłane newslettery</h2>
+            <p class="sub">10 ostatnich</p>
+            <ul class="hist" id="nHist"></ul>
           </div>
         </div>
       </div>
@@ -503,6 +589,7 @@ iframe#rFrame{width:100%;height:560px;border:1px solid var(--line);border-radius
   <nav class="tabbar">
     <button data-tab="stats" class="on"><svg class="i"><use href="#i-stats"/></svg>Statystyki</button>
     <button data-tab="rabaty"><svg class="i"><use href="#i-tag"/></svg>Rabaty</button>
+    <button data-tab="news"><svg class="i"><use href="#i-send"/></svg>Newsletter</button>
     <button data-tab="baza"><svg class="i"><use href="#i-users"/></svg>Klientki</button>
   </nav>
 </div>
@@ -528,6 +615,7 @@ var DATA = null, STATS = null;
 var DAYS = 30;
 try { DAYS = +localStorage.getItem('rybakowaOkres') || 30; } catch (e) {}
 if ([7, 30, 90].indexOf(DAYS) < 0) DAYS = 30;
+var TABS = ['stats','rabaty','news','baza'];
 var REFRESH_MS = 3 * 3600 * 1000;
 var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -583,7 +671,7 @@ function enter(token){
   $('gate').hidden = true; $('app').hidden = false;
   $('loading').hidden = false;
   $('loading').innerHTML = '<span></span><div style="margin-top:14px">Wczytuję dane…</div>';
-  ['stats','rabaty','baza'].forEach(function(t){ $('tab-' + t).hidden = true; });
+  TABS.forEach(function(t){ $('tab-' + t).hidden = true; });
   loadData(false).catch(function(e){ $('loading').textContent = 'Nie udało się wczytać danych: ' + e; });
 }
 
@@ -635,7 +723,7 @@ var TAB = 'stats';
 function showTab(t, animate){
   TAB = t;
   $$('.menu button, .tabbar button').forEach(function(x){ x.classList.toggle('on', x.dataset.tab === t); });
-  ['stats','rabaty','baza'].forEach(function(k){
+  TABS.forEach(function(k){
     var sec = $('tab-' + k);
     sec.hidden = k !== t || !DATA;
     if (k === t && animate) replay(sec);
@@ -845,6 +933,7 @@ function renderLists(d){
   }).join('') : '<tr><td colspan="4" class="empty">Jeszcze nie wysłano żadnego rabatu.</td></tr>';
   $('bAll').textContent = fmt(d.contacts.length); $('bYes').textContent = fmt(d.subscribed);
   renderBase();
+  renderNews(d);
 }
 
 function renderBase(){
@@ -913,6 +1002,109 @@ $('aAdd').addEventListener('click', function(){
   api('addContact', { contact: { name: $('aName').value, email: $('aEmail').value, phone: $('aPhone').value, ok: $('aOk').checked } })
     .then(function(r){ renderLists(r.data); msg($('aMsg'), 'Dodano do bazy.', true); $('aName').value = $('aEmail').value = $('aPhone').value = ''; $('aOk').checked = false; })
     .catch(function(e){ msg($('aMsg'), e, false); }).then(function(){ b.disabled = false; });
+});
+
+
+// ---------- newsletter ----------
+var TEMPLATES = [
+  { em: '✨', name: 'Nowości', desc: 'Co nowego w gabinecie', subject: 'Nowości w gabinecie Rybakowa Estetycznie', eyebrow: 'Nowości z gabinetu', title: 'Co nowego w gabinecie', button: 'booking',
+    body: 'Chciałam podzielić się z Tobą tym, co nowego u mnie w gabinecie.\n\n[Opisz nowość: nowy zabieg, nowe urządzenie albo zmiany w godzinach pracy.]\n\nJeśli masz pytania, odpisz na tego maila albo zadzwoń: chętnie doradzę.' },
+  { em: '🏷️', name: 'Rabat', desc: 'Osobny kod dla każdej osoby', subject: 'Rabat dla Ciebie w Rybakowa Estetycznie', eyebrow: 'Rabat dla Ciebie', title: 'Mam dla Ciebie rabat', button: 'booking', code: true,
+    body: 'Dziękuję, że jesteś ze mną! Przygotowałam dla Ciebie rabat — Twój osobisty kod znajdziesz poniżej.\n\nWystarczy podać go przy zapisie albo w gabinecie. Zarezerwuj termin, który Ci pasuje.' },
+  { em: '📅', name: 'Wolne terminy', desc: 'Gdy zwolni się miejsce', subject: 'Wolne terminy w gabinecie', eyebrow: 'Wolne terminy', title: 'Mam jeszcze wolne terminy', button: 'booking',
+    body: 'Zwolniło mi się kilka terminów:\n\n**[dzień, godzina]**\n**[dzień, godzina]**\n\nJeśli chcesz z któregoś skorzystać, zarezerwuj online albo zadzwoń: 517 465 111.' },
+  { em: '💆', name: 'Nowy zabieg', desc: 'Przedstaw nową usługę', subject: 'Nowy zabieg w gabinecie: [nazwa]', eyebrow: 'Nowy zabieg', title: '[Nazwa zabiegu] — już w gabinecie', button: 'booking',
+    body: 'Od [data] wykonuję nowy zabieg: **[nazwa zabiegu]**.\n\n[Krótko: dla kogo jest ten zabieg, jak wygląda i ile trwa.]\n\nPrzed pierwszym zabiegiem zawsze jest konsultacja — dobierzemy wszystko do Twojej skóry.' },
+  { em: '🎁', name: 'Życzenia', desc: 'Święta i okazje', subject: 'Życzenia od Rybakowa Estetycznie', eyebrow: 'Życzenia', title: 'Spokojnych i ciepłych Świąt', button: 'none',
+    body: 'Dziękuję za każdą wizytę w tym roku. Życzę Ci spokojnych, ciepłych Świąt i chwili tylko dla siebie.\n\nDo zobaczenia w nowym roku w gabinecie!' }
+];
+var DRAFT_KEY = 'rybakowaNewsDraft';
+var NF = ['nSubject','nEyebrow','nTitle','nBody','nButton','nValue','nWhat','nUntil'];
+$('tpls').innerHTML = TEMPLATES.map(function(t, i){ return '<button type="button" class="tpl" data-i="' + i + '"><span class="em">' + t.em + '</span><b>' + esc(t.name) + '</b><span>' + esc(t.desc) + '</span></button>'; }).join('');
+$$('.tpl').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t = TEMPLATES[+b.dataset.i];
+    var filled = $('nBody').value.trim() || $('nSubject').value.trim();
+    if (filled && !confirm('Wstawić szablon „' + t.name + '”? Obecny tekst zostanie zastąpiony.')) return;
+    $('nSubject').value = t.subject; $('nEyebrow').value = t.eyebrow; $('nTitle').value = t.title; $('nBody').value = t.body; $('nButton').value = t.button;
+    $('nWithCode').checked = !!t.code; $('nCodeBox').hidden = !t.code;
+    saveDraft(); $('nBody').focus();
+  });
+});
+$('nWithCode').addEventListener('change', function(){ $('nCodeBox').hidden = !this.checked; saveDraft(); });
+$$('.nchip').forEach(function(c){ c.addEventListener('click', function(){ $('nValue').value = c.dataset.v; saveDraft(); }); });
+$('nUntil').value = new Date(Date.now() + 30 * 864e5).toISOString().slice(0,10);
+function saveDraft(){
+  var d = { withCode: $('nWithCode').checked };
+  NF.forEach(function(id){ d[id] = $(id).value; });
+  try { localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch (e) {}
+  $('nDraft').textContent = 'Szkic zapisuje się sam w tej przeglądarce.';
+}
+function loadDraft(){
+  try {
+    var d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+    if (!d) return;
+    NF.forEach(function(id){ if (d[id] != null && id !== 'nWhat') $(id).value = d[id]; });
+    $('nWithCode').checked = !!d.withCode; $('nCodeBox').hidden = !d.withCode;
+    $('nDraft').textContent = 'Przywrócono szkic z tej przeglądarki.';
+  } catch (e) {}
+}
+loadDraft();
+NF.concat(['nWithCode']).forEach(function(id){ $(id).addEventListener('input', saveDraft); });
+function news(){
+  return { subject: $('nSubject').value, eyebrow: $('nEyebrow').value, title: $('nTitle').value, body: $('nBody').value, button: $('nButton').value,
+    withCode: $('nWithCode').checked, offer: { value: $('nValue').value, what: $('nWhat').value, until: $('nUntil').value } };
+}
+function placeholders(n){ return /\[[^\]]{2,}\]/.test(n.subject + n.title + n.body); }
+function renderQuota(d){
+  var left = d.quota, max = Math.max(d.quotaMax || 100, left), sub = d.subscribed;
+  $$('.quota').forEach(function(q){
+    q.querySelector('.q-left').textContent = fmt(left);
+    q.querySelector('.q-of').textContent = 'z ' + fmt(max) + ' ' + plural(left, 'mail został', 'maile zostały', 'maili zostało');
+    var f = q.querySelector('.q-fill');
+    f.style.width = Math.max(2, left / max * 100) + '%';
+    f.className = 'q-fill' + (left < max * 0.2 ? ' low' : left < max * 0.5 ? ' mid' : '');
+    q.querySelector('.q-hint').textContent = (sub ? 'Newsletter do wszystkich zapisanych zużyje ' + fmt(sub) + ' ' + plural(sub, 'mail', 'maile', 'maili') + (sub > left ? ' — dziś nie starczy, wyślij jutro. ' : '. ') : '') +
+      'Liczą się wszystkie maile ze strony, także powiadomienia o formularzach. Limit odnawia się w ciągu doby.';
+  });
+  $('nSendLabel').textContent = 'Wyślij do zapisanych (' + fmt(sub) + ')';
+}
+function renderNews(d){
+  if(!$('nWhat').options.length){
+    $('nWhat').innerHTML = '<option>wszystkie zabiegi</option>' + d.treatmentNames.map(function(t){ return '<option>' + esc(t) + '</option>'; }).join('');
+    try { var dr = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); if (dr && dr.nWhat) $('nWhat').value = dr.nWhat; } catch (e) {}
+  }
+  renderQuota(d);
+  $('nHist').innerHTML = (d.news || []).length ? d.news.map(function(n){
+    return '<li><div>' + esc(n.subject) + '<div class="muted">' + esc(plDate(n.date)) + (n.offer ? ' · rabat ' + esc(n.offer) : '') + '</div></div><b>' + fmt(n.count) + ' ' + plural(n.count, 'osoba', 'osoby', 'osób') + '</b></li>';
+  }).join('') : '<li class="empty">Jeszcze nie wysłano żadnego newslettera.</li>';
+}
+$('nPreview').addEventListener('click', function(){
+  var b = this; b.disabled = true; msg($('nMsg'), '');
+  api('newsPreview', { news: news() }).then(function(r){ $('nFrame').srcdoc = r.html; $('nEmpty').hidden = true; if (window.innerWidth < 960) $('nFrame').scrollIntoView({ behavior: 'smooth', block: 'start' }); })
+    .catch(function(e){ msg($('nMsg'), e, false); }).then(function(){ b.disabled = false; });
+});
+$('nTest').addEventListener('click', function(){
+  var b = this; b.disabled = true; msg($('nMsg'), '');
+  api('newsTest', { news: news() }).then(function(r){
+    msg($('nMsg'), 'Test wysłany na ' + r.result.to + '. Sprawdź skrzynkę (także folder Oferty/Spam).', true);
+    if (DATA) { DATA.quota = r.result.quota; renderQuota(DATA); }
+  }).catch(function(e){ msg($('nMsg'), e, false); }).then(function(){ b.disabled = false; });
+});
+$('nSend').addEventListener('click', function(){
+  var n = news();
+  if (!DATA || !DATA.subscribed) { msg($('nMsg'), 'Nikt jeszcze nie zapisał się na nowości i rabaty.', false); return; }
+  if (DATA.subscribed > DATA.quota) { msg($('nMsg'), 'Dziś zostało ' + DATA.quota + ' maili, a na liście jest ' + DATA.subscribed + ' osób. Wyślij jutro.', false); return; }
+  if (placeholders(n) && !confirm('W treści zostały pola w nawiasach [ ] do uzupełnienia. Na pewno wysłać?')) return;
+  if (!confirm('Wysłać „' + n.subject + '” do ' + DATA.subscribed + ' ' + plural(DATA.subscribed, 'osoby', 'osób', 'osób') + ' z listy?' + (n.withCode ? ' Każda dostanie własny kod rabatowy.' : '') + ' Tego nie da się cofnąć.')) return;
+  var b = this; b.disabled = true; msg($('nMsg'), 'Wysyłam… nie zamykaj tej strony.', true);
+  api('newsSend', { news: n }).then(function(r){
+    renderLists(r.data);
+    var c = r.data.sentCount;
+    msg($('nMsg'), 'Gotowe! Wysłano ' + c + ' ' + plural(c, 'mail', 'maile', 'maili') + '.', true);
+    try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+    $('nDraft').textContent = '';
+  }).catch(function(e){ msg($('nMsg'), e, false); }).then(function(){ b.disabled = false; });
 });
 
 // ---------- start ----------

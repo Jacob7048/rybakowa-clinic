@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>Panel gabinetu — Rybakowa Estetycznie</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2326221E'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%23E7AE1E'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#26221E;--soft:#726A60;--line:#F1DFA8;--gold:#E7AE1E;--deep:#B9840F;--pale:#FCF1CE;--bg:#F7F4EE;--ok:#2F7D4F;--bad:#B4442F;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:980px;margin:0 auto;padding:22px 16px 60px;}
+  header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px;}
+  .logo{font-family:Fraunces,Georgia,serif;font-size:1.45rem;}
+  .logo em{color:var(--gold);}
+  .sub{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--deep);font-weight:700;}
+  nav{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:5px;margin-bottom:18px;position:sticky;top:8px;z-index:2;}
+  nav button{flex:1;border:0;background:none;font:inherit;font-weight:700;font-size:.9rem;padding:11px 8px;border-radius:4px;color:var(--soft);cursor:pointer;}
+  nav button.on{background:var(--pale);color:var(--ink);}
+  .card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:20px;margin-bottom:16px;}
+  h2{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:1.45rem;margin:0 0 4px;}
+  .hint{color:var(--soft);font-size:.88rem;line-height:1.55;margin:0 0 16px;}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px;}
+  .tile{background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px;}
+  .tile b{display:block;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:2rem;line-height:1.1;}
+  .tile span{font-size:.8rem;color:var(--soft);}
+  .chart{display:flex;align-items:flex-end;gap:3px;height:150px;padding-top:10px;}
+  .bar{flex:1;background:var(--gold);border-radius:2px 2px 0 0;min-height:2px;position:relative;}
+  .bar:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:.72rem;padding:3px 6px;border-radius:3px;white-space:nowrap;margin-bottom:4px;}
+  .axis{display:flex;justify-content:space-between;font-size:.72rem;color:var(--soft);margin-top:6px;}
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
+  .list{list-style:none;margin:0;padding:0;}
+  .list li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #F4ECD6;font-size:.92rem;}
+  .list li:last-child{border-bottom:0;}
+  .list .n{font-weight:700;}
+  .empty{color:var(--soft);font-size:.9rem;font-style:italic;}
+  label{display:block;font-size:.8rem;font-weight:700;margin:0 0 6px;}
+  .f{margin-bottom:14px;}
+  input,select,textarea{width:100%;font:inherit;font-size:1rem;padding:12px 13px;border:1px solid #E6DCC4;border-radius:4px;background:#FFFDF8;color:var(--ink);}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:0;border-color:var(--gold);}
+  textarea{min-height:84px;resize:vertical;}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  @media (max-width:560px){.row{grid-template-columns:1fr;}}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 12px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;}
+  .chip:hover{background:var(--pale);}
+  .seg{display:flex;gap:8px;flex-wrap:wrap;}
+  .seg label{flex:1;min-width:150px;margin:0;border:1px solid #E6DCC4;border-radius:4px;padding:12px;font-weight:600;font-size:.9rem;cursor:pointer;display:flex;gap:8px;align-items:center;}
+  .seg input{width:auto;}
+  .seg label:has(input:checked){border-color:var(--gold);background:var(--pale);}
+  .check{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:.88rem;line-height:1.5;}
+  .check input{width:auto;margin-top:3px;}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+  .btn{border:0;background:var(--gold);color:#2A2015;font:inherit;font-weight:700;font-size:.85rem;letter-spacing:.03em;text-transform:uppercase;padding:14px 22px;border-radius:3px;cursor:pointer;}
+  .btn:hover{background:var(--deep);}
+  .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink);}
+  .btn.ghost:hover{background:var(--pale);}
+  .btn[disabled]{opacity:.55;cursor:wait;}
+  .msg{margin-top:12px;font-size:.9rem;font-weight:600;}
+  .msg.ok{color:var(--ok);} .msg.bad{color:var(--bad);}
+  iframe{width:100%;height:620px;border:1px solid var(--line);border-radius:6px;background:var(--bg);margin-top:14px;}
+  table{width:100%;border-collapse:collapse;font-size:.88rem;}
+  th{text-align:left;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--deep);padding:8px 6px;border-bottom:1px solid var(--line);}
+  td{padding:10px 6px;border-bottom:1px solid #F4ECD6;vertical-align:top;}
+  .scroll{overflow-x:auto;}
+  .pill{display:inline-block;padding:3px 9px;border-radius:20px;font-size:.74rem;font-weight:700;background:#EEECE8;color:var(--soft);}
+  .pill.yes{background:var(--pale);color:var(--deep);}
+  .pill.used{background:#E3F1E8;color:var(--ok);}
+  .result{margin-top:14px;padding:14px;border-radius:4px;background:var(--bg);font-size:.92rem;line-height:1.6;}
+  .result b.big{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:1.4rem;}
+  .loading{color:var(--soft);padding:40px 0;text-align:center;}
+  [hidden]{display:none !important;}
+
+  .head-actions{display:flex;gap:8px;align-items:center;}
+  .link-btn{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 14px;font:inherit;font-size:.8rem;font-weight:600;color:var(--ink);cursor:pointer;}
+  .link-btn:hover{background:var(--pale);}
+  .gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;}
+  .gate-card{width:100%;max-width:420px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:6px;padding:30px 26px;}
+  .gate-card .logo{display:block;margin-bottom:22px;}
+  .gate-card h1{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:1.9rem;line-height:1.15;margin:0 0 8px;}
+  .gate-card .btn{width:100%;margin-top:6px;}
+  .pw{position:relative;}
+  .pw input{padding-right:64px;}
+  .pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;font:inherit;font-size:.78rem;font-weight:700;color:var(--deep);cursor:pointer;padding:6px;}
+  .small{font-size:.8rem;color:var(--soft);line-height:1.55;margin:16px 0 0;}
+  .domain{font-size:.72rem;letter-spacing:.12em;color:var(--soft);margin-top:18px;text-align:center;}
+</style>
+</head>
+<body>
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <span class="logo">Rybakowa <em>Estetycznie</em></span>
+
+    <div id="gLoading" class="hint">Wczytuję…</div>
+
+    <form id="gLogin" hidden>
+      <div class="sub" style="margin-bottom:10px">Panel gabinetu</div>
+      <h1>Zaloguj się</h1>
+      <p class="hint">Statystyki strony, baza klientek i rabaty.</p>
+      <div class="f pw"><label for="lPass">Hasło</label><input id="lPass" type="password" autocomplete="current-password"><button type="button" class="eye">Pokaż</button></div>
+      <button class="btn" type="submit" id="lBtn">Zaloguj się</button>
+      <div class="msg" id="lMsg" hidden></div>
+      <p class="small">Nie pamiętasz hasła? Napisz do Jakuba: skasuje je i wyśle Ci nowy link, żebyś ustawiła nowe.</p>
+    </form>
+
+    <form id="gSetup" hidden>
+      <div class="sub" style="margin-bottom:10px">Panel gabinetu</div>
+      <h1>Ustaw swoje hasło</h1>
+      <p class="hint">Hasło znasz tylko Ty: nie widzi go nikt, także Jakub. Zapisz je w bezpiecznym miejscu.</p>
+      <div class="f" id="sInviteBox"><label for="sInvite">Kod z zaproszenia</label><input id="sInvite" autocomplete="off"></div>
+      <div class="f pw"><label for="sPass">Nowe hasło (min. 8 znaków)</label><input id="sPass" type="password" autocomplete="new-password"><button type="button" class="eye">Pokaż</button></div>
+      <div class="f pw"><label for="sPass2">Powtórz hasło</label><input id="sPass2" type="password" autocomplete="new-password"><button type="button" class="eye">Pokaż</button></div>
+      <button class="btn" type="submit" id="sBtn">Ustaw hasło i wejdź</button>
+      <div class="msg" id="sMsg" hidden></div>
+    </form>
+
+    <div class="domain">rybakowa-clinic.pl/panel-gabinetu</div>
+  </div>
+</div>
+
+<div id="app" hidden>
+
+<div class="wrap">
+  <header>
+    <div class="logo">Rybakowa <em>Estetycznie</em></div>
+    <div class="head-actions">
+      <span class="sub">Panel gabinetu</span>
+      <button class="link-btn" id="accBtn" type="button">Zmień hasło</button>
+      <button class="link-btn" id="outBtn" type="button">Wyloguj</button>
+    </div>
+  </header>
+
+  <div class="card" id="account" hidden>
+    <h2>Zmień hasło</h2>
+    <p class="hint">Po zmianie hasła inne urządzenia zostaną wylogowane.</p>
+    <div class="row">
+      <div class="f pw"><label for="cOld">Obecne hasło</label><input id="cOld" type="password" autocomplete="current-password"><button type="button" class="eye">Pokaż</button></div>
+      <div class="f"></div>
+    </div>
+    <div class="row">
+      <div class="f pw"><label for="cNew">Nowe hasło (min. 8 znaków)</label><input id="cNew" type="password" autocomplete="new-password"><button type="button" class="eye">Pokaż</button></div>
+      <div class="f pw"><label for="cNew2">Powtórz nowe hasło</label><input id="cNew2" type="password" autocomplete="new-password"><button type="button" class="eye">Pokaż</button></div>
+    </div>
+    <div class="btns"><button class="btn" id="cSave" type="button">Zapisz nowe hasło</button></div>
+    <div id="cMsg" class="msg" hidden></div>
+  </div>
+
+  <nav>
+    <button data-tab="stats" class="on">Statystyki</button>
+    <button data-tab="rabaty">Rabaty</button>
+    <button data-tab="baza">Baza klientek</button>
+  </nav>
+
+  <div id="loading" class="loading">Wczytuję dane…</div>
+
+  <!-- STATYSTYKI -->
+  <section id="tab-stats" hidden>
+    <div class="tiles">
+      <div class="tile"><b id="tToday">0</b><span>odsłon dziś</span></div>
+      <div class="tile"><b id="tWeek">0</b><span>odsłon w 7 dni</span></div>
+      <div class="tile"><b id="tMonth">0</b><span>odsłon w 30 dni</span></div>
+      <div class="tile"><b id="tForms">0</b><span>zgłoszeń z formularza (30 dni)</span></div>
+      <div class="tile"><b id="tContacts">0</b><span>nowych osób w bazie (30 dni)</span></div>
+    </div>
+    <div class="card">
+      <h2>Odsłony strony</h2>
+      <p class="hint">Ostatnie 30 dni. Najedź na słupek, żeby zobaczyć dzień.</p>
+      <div class="chart" id="chart"></div>
+      <div class="axis"><span id="axFrom"></span><span>dziś</span></div>
+    </div>
+    <div class="cols">
+      <div class="card"><h2>Skąd przychodzą</h2><p class="hint">30 dni</p><ul class="list" id="lSources"></ul></div>
+      <div class="card"><h2>Urządzenia</h2><p class="hint">30 dni</p><ul class="list" id="lDevices"></ul></div>
+      <div class="card"><h2>Oglądane zabiegi</h2><p class="hint">Ile razy ktoś otworzył opis zabiegu (30 dni)</p><ul class="list" id="lTreat"></ul></div>
+    </div>
+  </section>
+
+  <!-- RABATY -->
+  <section id="tab-rabaty" hidden>
+    <div class="card">
+      <h2>Sprawdź kod</h2>
+      <p class="hint">Klientka podaje kod przy wizycie: wpisz go, sprawdź i oznacz jako wykorzystany.</p>
+      <div class="row">
+        <div class="f"><input id="cCode" placeholder="np. RYB-7K3Q" autocapitalize="characters"></div>
+        <div class="btns" style="margin-top:0"><button class="btn ghost" id="cCheck">Sprawdź</button></div>
+      </div>
+      <div id="cResult" class="result" hidden></div>
+    </div>
+
+    <div class="card">
+      <h2>Wyślij rabat</h2>
+      <p class="hint">Każda osoba dostaje własny kod, a kod trafia do listy poniżej. Wysyłaj tylko do osób, które zgodziły się na takie maile.</p>
+      <div class="f seg">
+        <label><input type="radio" name="target" value="one" checked> Jedna osoba</label>
+        <label><input type="radio" name="target" value="all"> <span id="allLabel">Wszyscy zapisani</span></label>
+      </div>
+      <div id="oneFields">
+        <div class="row">
+          <div class="f"><label for="rName">Imię</label><input id="rName" placeholder="np. Anna"></div>
+          <div class="f"><label for="rEmail">E-mail</label><input id="rEmail" type="email" placeholder="adres@gmail.com" list="emails"><datalist id="emails"></datalist></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="f">
+          <label for="rValue">Rabat</label>
+          <input id="rValue" placeholder="np. 15% albo 50 zł">
+          <div class="chips"><button class="chip" data-v="10%">10%</button><button class="chip" data-v="15%">15%</button><button class="chip" data-v="20%">20%</button><button class="chip" data-v="50 zł">50 zł</button><button class="chip" data-v="100 zł">100 zł</button></div>
+        </div>
+        <div class="f"><label for="rWhat">Na co</label><select id="rWhat"></select></div>
+      </div>
+      <div class="row">
+        <div class="f"><label for="rUntil">Ważny do</label><input id="rUntil" type="date"></div>
+        <div class="f"></div>
+      </div>
+      <div class="f"><label for="rNote">Kilka słów od Ciebie (nieobowiązkowo)</label><textarea id="rNote" placeholder="np. Dziękuję, że jesteś ze mną! Do zobaczenia w gabinecie."></textarea></div>
+      <div class="btns">
+        <button class="btn ghost" id="rPreview">Podgląd maila</button>
+        <button class="btn" id="rSend">Wyślij rabat</button>
+      </div>
+      <div id="rMsg" class="msg" hidden></div>
+      <iframe id="rFrame" hidden title="Podgląd maila"></iframe>
+    </div>
+
+    <div class="card">
+      <h2>Ostatnio wysłane</h2>
+      <div class="scroll"><table><thead><tr><th>Kod</th><th>Dla kogo</th><th>Rabat</th><th>Ważny do</th><th>Status</th></tr></thead><tbody id="codesBody"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- BAZA -->
+  <section id="tab-baza" hidden>
+    <div class="tiles">
+      <div class="tile"><b id="bAll">0</b><span>osób w bazie</span></div>
+      <div class="tile"><b id="bYes">0</b><span>zapisanych na rabaty</span></div>
+    </div>
+    <div class="card">
+      <h2>Dodaj osobę</h2>
+      <p class="hint">Np. klientkę z gabinetu, która chce dostawać rabaty mailem.</p>
+      <div class="row">
+        <div class="f"><label for="aName">Imię</label><input id="aName"></div>
+        <div class="f"><label for="aEmail">E-mail</label><input id="aEmail" type="email"></div>
+      </div>
+      <div class="row">
+        <div class="f"><label for="aPhone">Telefon (nieobowiązkowo)</label><input id="aPhone" type="tel"></div>
+        <div class="f"></div>
+      </div>
+      <div class="f"><label class="check"><input type="checkbox" id="aOk"> Klientka zgodziła się na maile z rabatami i nowościami</label></div>
+      <div class="btns"><button class="btn" id="aAdd">Dodaj do bazy</button></div>
+      <div id="aMsg" class="msg" hidden></div>
+    </div>
+    <div class="card">
+      <h2>Wszystkie osoby</h2>
+      <div class="f"><input id="bSearch" placeholder="Szukaj po imieniu, mailu albo telefonie"></div>
+      <div class="scroll"><table><thead><tr><th>Imię</th><th>Kontakt</th><th>Rabaty</th><th>Skąd</th><th>Dodano</th></tr></thead><tbody id="baseBody"></tbody></table></div>
+    </div>
+  </section>
+</div>
+</div>
+
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbwy24Tjm8A41dGC8ucUZoMkpWdgWyZqP74FuYFgNJnfXY6m-wrFxvt4sA-fQTUa/exec';
+var TOKEN_KEY = 'rybakowaPanel';
+var TOKEN = '';
+try { TOKEN = localStorage.getItem(TOKEN_KEY) || ''; } catch (e) {}
+var DATA = null;
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function saveToken(t){ TOKEN = t || ''; try { if (TOKEN) localStorage.setItem(TOKEN_KEY, TOKEN); else localStorage.removeItem(TOKEN_KEY); } catch (e) {} }
+
+function api(action, extra){
+  var body = { type: 'panel', action: action, token: TOKEN };
+  Object.keys(extra || {}).forEach(function(k){ body[k] = extra[k]; });
+  return fetch(API, { method: 'POST', body: JSON.stringify(body) })
+    .then(function(r){ return r.json(); }, function(){ throw 'Brak połączenia. Sprawdź internet i spróbuj jeszcze raz.'; })
+    .then(function(res){
+      if (res && res.ok) return res;
+      if (res && res.error === 'auth') { saveToken(''); showGate('login'); throw 'Sesja wygasła. Zaloguj się ponownie.'; }
+      throw (res && res.message) || 'Coś poszło nie tak. Spróbuj jeszcze raz.';
+    });
+}
+function msg(el, text, ok){ el.hidden = !text; el.textContent = text || ''; el.className = 'msg ' + (ok ? 'ok' : 'bad'); }
+
+// ---------- logowanie ----------
+var invite = (location.hash.match(/zaproszenie=([A-Za-z0-9]+)/) || [])[1] || '';
+
+function showGate(which){
+  $('app').hidden = true; $('gate').hidden = false;
+  $('gLoading').hidden = which !== 'loading';
+  $('gLogin').hidden = which !== 'login';
+  $('gSetup').hidden = which !== 'setup';
+  if (which === 'setup') { $('sInvite').value = invite; $('sInviteBox').hidden = !!invite; $('sPass').focus(); }
+  if (which === 'login') $('lPass').focus();
+}
+function enter(token){
+  saveToken(token);
+  if (location.hash) history.replaceState(null, '', location.pathname);
+  $('gate').hidden = true; $('app').hidden = false;
+  $('loading').hidden = false;
+  ['stats','rabaty','baza'].forEach(function(t){ $('tab-' + t).hidden = true; });
+  api('data').then(function(r){ render(r.data); }).catch(function(e){ $('loading').textContent = 'Nie udało się wczytać danych: ' + e; });
+}
+
+document.querySelectorAll('.eye').forEach(function(b){
+  b.addEventListener('click', function(){
+    var i = b.parentNode.querySelector('input');
+    i.type = i.type === 'password' ? 'text' : 'password';
+    b.textContent = i.type === 'password' ? 'Pokaż' : 'Ukryj';
+  });
+});
+
+$('gLogin').addEventListener('submit', function(e){
+  e.preventDefault();
+  var b = $('lBtn'); b.disabled = true; b.textContent = 'Sprawdzam…'; msg($('lMsg'), '');
+  api('login', { password: $('lPass').value }).then(function(r){ $('lPass').value = ''; enter(r.token); })
+    .catch(function(err){ msg($('lMsg'), err, false); })
+    .then(function(){ b.disabled = false; b.textContent = 'Zaloguj się'; });
+});
+
+$('gSetup').addEventListener('submit', function(e){
+  e.preventDefault();
+  var p1 = $('sPass').value, p2 = $('sPass2').value;
+  if (p1.length < 8) { msg($('sMsg'), 'Hasło musi mieć co najmniej 8 znaków.', false); return; }
+  if (p1 !== p2) { msg($('sMsg'), 'Hasła się różnią. Wpisz je jeszcze raz.', false); return; }
+  var b = $('sBtn'); b.disabled = true; b.textContent = 'Zapisuję…'; msg($('sMsg'), '');
+  api('setPassword', { invite: $('sInvite').value.trim(), password: p1 }).then(function(r){ $('sPass').value = $('sPass2').value = ''; enter(r.token); })
+    .catch(function(err){ msg($('sMsg'), err, false); })
+    .then(function(){ b.disabled = false; b.textContent = 'Ustaw hasło i wejdź'; });
+});
+
+$('outBtn').addEventListener('click', function(){ saveToken(''); DATA = null; showGate('login'); });
+$('accBtn').addEventListener('click', function(){ $('account').hidden = !$('account').hidden; if (!$('account').hidden) $('cOld').focus(); });
+$('cSave').addEventListener('click', function(){
+  var n1 = $('cNew').value, n2 = $('cNew2').value;
+  if (n1.length < 8) { msg($('cMsg'), 'Nowe hasło musi mieć co najmniej 8 znaków.', false); return; }
+  if (n1 !== n2) { msg($('cMsg'), 'Nowe hasła się różnią.', false); return; }
+  var b = this; b.disabled = true; msg($('cMsg'), '');
+  api('changePassword', { oldPassword: $('cOld').value, password: n1 }).then(function(r){
+    saveToken(r.token); $('cOld').value = $('cNew').value = $('cNew2').value = '';
+    msg($('cMsg'), 'Hasło zmienione.', true);
+  }).catch(function(err){ msg($('cMsg'), err, false); }).then(function(){ b.disabled = false; });
+});
+
+// ---------- panel ----------
+function list(el, items){
+  el.innerHTML = items.length ? items.map(function(x){ return '<li><span>' + esc(x[0]) + '</span><span class="n">' + x[1] + '</span></li>'; }).join('') : '<li class="empty">Jeszcze brak danych</li>';
+}
+function plDate(s){
+  if(!s) return '';
+  var m = ['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
+  var p = String(s).slice(0,10).split('-');
+  return p.length === 3 ? (+p[2]) + ' ' + m[+p[1]-1] + ' ' + p[0] : s;
+}
+
+document.querySelectorAll('nav button').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('nav button').forEach(function(x){ x.classList.toggle('on', x === b); });
+    ['stats','rabaty','baza'].forEach(function(t){ $('tab-' + t).hidden = t !== b.dataset.tab || !DATA; });
+  });
+});
+
+function render(d){
+  DATA = d;
+  $('loading').hidden = true;
+  var active = document.querySelector('nav button.on').dataset.tab;
+  ['stats','rabaty','baza'].forEach(function(t){ $('tab-' + t).hidden = t !== active; });
+
+  $('tToday').textContent = d.tiles.today; $('tWeek').textContent = d.tiles.week; $('tMonth').textContent = d.tiles.month;
+  $('tForms').textContent = d.tiles.forms; $('tContacts').textContent = d.tiles.newContacts;
+  var max = Math.max.apply(null, d.chart.map(function(c){ return c.n; }).concat([1]));
+  $('chart').innerHTML = d.chart.map(function(c){ return '<div class="bar" style="height:' + Math.max(1, Math.round(c.n / max * 100)) + '%" data-t="' + c.day + ': ' + c.n + '"></div>'; }).join('');
+  $('axFrom').textContent = d.chart[0].day;
+  list($('lSources'), d.sources); list($('lDevices'), d.devices); list($('lTreat'), d.treatments);
+
+  $('allLabel').textContent = 'Wszyscy zapisani (' + d.subscribed + ')';
+  if(!$('rWhat').options.length){
+    $('rWhat').innerHTML = '<option>wszystkie zabiegi</option>' + d.treatmentNames.map(function(t){ return '<option>' + esc(t) + '</option>'; }).join('');
+  }
+  $('emails').innerHTML = d.contacts.filter(function(c){ return c.email; }).map(function(c){ return '<option value="' + esc(c.email) + '">' + esc(c.name) + '</option>'; }).join('');
+  $('codesBody').innerHTML = d.codes.length ? d.codes.map(function(c){
+    var cls = c.status === 'Wykorzystany' ? 'used' : 'yes';
+    return '<tr><td><b>' + esc(c.code) + '</b></td><td>' + esc(c.name || '') + '<br><span style="color:var(--soft)">' + esc(c.email) + '</span></td><td>' + esc(c.value) + '<br><span style="color:var(--soft)">' + esc(c.what) + '</span></td><td>' + esc(plDate(c.until)) + '</td><td><span class="pill ' + cls + '">' + esc(c.status) + '</span></td></tr>';
+  }).join('') : '<tr><td colspan="5" class="empty">Jeszcze nie wysłano żadnego rabatu.</td></tr>';
+
+  $('bAll').textContent = d.contacts.length; $('bYes').textContent = d.subscribed;
+  renderBase();
+}
+
+function renderBase(){
+  if (!DATA) return;
+  var q = $('bSearch').value.trim().toLowerCase();
+  var rows = DATA.contacts.filter(function(c){ return !q || (c.name + ' ' + c.email + ' ' + c.phone).toLowerCase().indexOf(q) >= 0; });
+  $('baseBody').innerHTML = rows.length ? rows.map(function(c){
+    return '<tr><td>' + esc(c.name || '—') + '</td><td>' + esc(c.email) + (c.phone ? '<br><span style="color:var(--soft)">' + esc(c.phone) + '</span>' : '') + '</td><td><span class="pill ' + (c.ok ? 'yes' : '') + '">' + (c.ok ? 'Tak' : 'Nie') + '</span></td><td>' + esc(c.source) + '</td><td>' + esc(String(c.added).slice(0,10)) + '</td></tr>';
+  }).join('') : '<tr><td colspan="5" class="empty">Brak osób.</td></tr>';
+}
+$('bSearch').addEventListener('input', renderBase);
+
+// rabaty
+$('rUntil').value = new Date(Date.now() + 30 * 864e5).toISOString().slice(0,10);
+document.querySelectorAll('.chip').forEach(function(c){ c.addEventListener('click', function(){ $('rValue').value = c.dataset.v; }); });
+function target(){ return document.querySelector('input[name=target]:checked').value; }
+document.querySelectorAll('input[name=target]').forEach(function(r){ r.addEventListener('change', function(){ $('oneFields').hidden = target() === 'all'; }); });
+$('rEmail').addEventListener('change', function(){
+  var c = DATA && DATA.contacts.filter(function(x){ return x.email === $('rEmail').value.trim().toLowerCase(); })[0];
+  if(c && c.name && !$('rName').value) $('rName').value = c.name;
+});
+function offer(){
+  return { target: target(), name: $('rName').value, email: $('rEmail').value, value: $('rValue').value, what: $('rWhat').value, until: $('rUntil').value, note: $('rNote').value, save: true };
+}
+$('rPreview').addEventListener('click', function(){
+  var b = this; b.disabled = true; msg($('rMsg'), '');
+  api('preview', { offer: offer() }).then(function(r){ $('rFrame').hidden = false; $('rFrame').srcdoc = r.html; })
+    .catch(function(e){ msg($('rMsg'), e, false); }).then(function(){ b.disabled = false; });
+});
+$('rSend').addEventListener('click', function(){
+  var o = offer();
+  var who = o.target === 'all' ? 'wszystkich zapisanych (' + DATA.subscribed + ' os.)' : (o.email || '?');
+  if(!confirm('Wysłać rabat ' + (o.value || '') + ' do: ' + who + '?')) return;
+  var b = this; b.disabled = true; b.textContent = 'Wysyłam…'; msg($('rMsg'), '');
+  api('send', { offer: o }).then(function(r){
+    render(r.data);
+    msg($('rMsg'), 'Wysłano: ' + r.data.sentCount + (r.data.sentCount === 1 ? ' mail' : ' maile') + '. Kody są na liście poniżej.', true);
+    $('rName').value = ''; $('rEmail').value = ''; $('rNote').value = ''; $('rFrame').hidden = true;
+  }).catch(function(e){ msg($('rMsg'), e, false); }).then(function(){ b.disabled = false; b.textContent = 'Wyślij rabat'; });
+});
+
+function showCode(r){
+  var box = $('cResult'); box.hidden = false;
+  if(!r.found){ box.innerHTML = 'Nie ma kodu <b>' + esc(r.code) + '</b>. Sprawdź, czy dobrze przepisany.'; return; }
+  var used = r.status === 'Wykorzystany';
+  box.innerHTML = '<b class="big">' + esc(r.value) + '</b> · ' + esc(r.what) + '<br>' +
+    'Kod <b>' + esc(r.code) + '</b> dla ' + esc(r.name || r.email) + '<br>' +
+    'Ważny do ' + esc(plDate(r.until)) + (r.expired ? ' <span class="pill">po terminie</span>' : '') + '<br>' +
+    (used ? '<span class="pill used">Wykorzystany ' + esc(String(r.usedAt).slice(0,10)) + '</span>'
+          : '<span class="pill yes">Niewykorzystany</span> &nbsp;<button class="btn" id="cUse" style="padding:9px 14px;margin-top:8px">Oznacz jako wykorzystany</button>');
+  var u = $('cUse');
+  if(u) u.addEventListener('click', function(){
+    u.disabled = true;
+    api('code', { code: r.code, use: true }).then(function(x){ showCode(x.result); return api('data'); })
+      .then(function(x){ render(x.data); }).catch(function(e){ alert(e); });
+  });
+}
+$('cCheck').addEventListener('click', function(){
+  var b = this; b.disabled = true;
+  api('code', { code: $('cCode').value, use: false }).then(function(r){ showCode(r.result); }).catch(function(e){ alert(e); }).then(function(){ b.disabled = false; });
+});
+$('cCode').addEventListener('keydown', function(e){ if(e.key === 'Enter') $('cCheck').click(); });
+
+// baza
+$('aAdd').addEventListener('click', function(){
+  var b = this; b.disabled = true; msg($('aMsg'), '');
+  api('addContact', { contact: { name: $('aName').value, email: $('aEmail').value, phone: $('aPhone').value, ok: $('aOk').checked } })
+    .then(function(r){ render(r.data); msg($('aMsg'), 'Dodano do bazy.', true); $('aName').value = $('aEmail').value = $('aPhone').value = ''; $('aOk').checked = false; })
+    .catch(function(e){ msg($('aMsg'), e, false); }).then(function(){ b.disabled = false; });
+});
+
+// start
+if (TOKEN && !invite) enter(TOKEN);
+else {
+  showGate('loading');
+  api('status').then(function(r){ showGate(r.hasPassword ? 'login' : 'setup'); })
+    .catch(function(e){ $('gLoading').textContent = e; });
+}
+</script>
+</body>
+</html>

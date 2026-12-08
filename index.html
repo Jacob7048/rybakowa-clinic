@@ -62,6 +62,20 @@
     font-size:0.86rem; padding:16px 24px; border-radius:2px; transition:border-color 0.3s ease, background 0.3s ease;
   }
   .btn-ghost:hover{border-color:var(--gold); background:var(--gold-pale);}
+  .signup{margin-top:44px; padding-top:30px; border-top:1px solid var(--line); max-width:480px;}
+  .signup-title{font-family:'Fraunces', Georgia, serif; font-size:1.35rem; margin:0 0 6px;}
+  .signup-text{margin:0 0 16px; color:var(--ink-soft); font-size:0.95rem; line-height:1.6;}
+  .signup-row{display:flex; gap:10px; flex-wrap:wrap;}
+  .signup-row input{flex:1 1 220px; min-width:0; font:inherit; font-size:1rem; padding:14px 16px; border:1px solid #E6DCC4; border-radius:2px; background:#FFFDF8; color:var(--ink);}
+  .signup-row input:focus{outline:2px solid var(--gold); outline-offset:0; border-color:var(--gold);}
+  .signup-row button{border:0; cursor:pointer; font-family:inherit;}
+  .signup-row button[disabled]{opacity:0.6; cursor:wait;}
+  .signup-consent{display:flex; gap:10px; align-items:flex-start; margin-top:14px; font-size:0.8rem; line-height:1.55; color:var(--ink-soft); cursor:pointer;}
+  .signup-consent input{flex:none; width:17px; height:17px; margin-top:2px; accent-color:var(--gold-deep);}
+  .signup-msg{margin:12px 0 0; font-size:0.88rem; font-weight:600; min-height:1.2em;}
+  .signup-msg.bad{color:#B4442F;} .signup-msg.ok{color:#2F7D4F;}
+  .signup.done .signup-row, .signup.done .signup-consent, .signup.done .signup-text{display:none;}
+  .hp{position:absolute; left:-9999px; width:1px; height:1px; opacity:0;}
   .foot{font-size:0.78rem; color:var(--ink-soft); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; border-top:1px solid var(--line); padding-top:20px;}
   .visual{position:relative; overflow:hidden; background:var(--ink);}
   .visual img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.92;}
@@ -112,6 +126,21 @@
         <a class="btn-primary" href="https://wellmify.com/pl/bogatynia/rybakowa-estetycznie" target="_blank" rel="noopener">Umów wizytę online</a>
         <a class="btn-ghost" href="tel:+48517465111">Zadzwoń</a>
       </div>
+
+      <form class="signup fade d4" id="signup" novalidate>
+        <p class="signup-title">Rabaty i nowości na maila</p>
+        <p class="signup-text">Zostaw adres, a dam znać o rabatach i nowościach w gabinecie.</p>
+        <div class="signup-row">
+          <input type="email" id="sEmail" placeholder="Twój adres e-mail" autocomplete="email" aria-label="Adres e-mail">
+          <button type="submit" class="btn-primary" id="sBtn">Zapisz mnie</button>
+        </div>
+        <label class="signup-consent">
+          <input type="checkbox" id="sConsent">
+          <span>Zgadzam się na otrzymywanie e-mailem rabatów i informacji od gabinetu Rybakowa Estetycznie w Bogatyni. Mogę się wypisać w każdej chwili.</span>
+        </label>
+        <input type="text" name="botcheck" id="sBot" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+        <p class="signup-msg" id="sMsg" role="status"></p>
+      </form>
     </main>
 
     <footer class="foot">
@@ -125,5 +154,38 @@
     <div class="badge"><small>Bogatynia</small>Estetyka bez pośpiechu</div>
   </div>
 </div>
+<script>
+(function(){
+  var URL = 'https://script.google.com/macros/s/AKfycbwy24Tjm8A41dGC8ucUZoMkpWdgWyZqP74FuYFgNJnfXY6m-wrFxvt4sA-fQTUa/exec';
+  var form = document.getElementById('signup');
+  var msg = document.getElementById('sMsg');
+  var btn = document.getElementById('sBtn');
+  function say(text, ok){ msg.textContent = text; msg.className = 'signup-msg ' + (ok ? 'ok' : 'bad'); }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('sEmail').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ say('Wpisz poprawny adres e-mail.'); return; }
+    if(!document.getElementById('sConsent').checked){ say('Zaznacz zgodę, żebym mogła wysyłać Ci rabaty.'); return; }
+    btn.disabled = true; btn.textContent = 'Zapisuję…'; say('');
+    fetch(URL, {method: 'POST', body: JSON.stringify({type: 'signup', email: email, consent: true, source: 'Strona „wkrótce”', botcheck: document.getElementById('sBot').value})})
+      .then(function(r){ return r.json(); })
+      .then(function(res){
+        if(!res.ok) throw new Error(res.error || 'fail');
+        form.classList.add('done');
+        say('Dziękuję! Jesteś na liście — rabaty i nowości przyjdą na ' + email + '.', true);
+      })
+      .catch(function(){ say('Nie udało się zapisać. Spróbuj jeszcze raz albo napisz: rybakowa.estetycznie@gmail.com'); })
+      .then(function(){ btn.disabled = false; btn.textContent = 'Zapisz mnie'; });
+  });
+
+  // statystyki odwiedzin (bez ciasteczek, tylko na domenie gabinetu)
+  if(/(^|\.)rybakowa-clinic\.pl$/.test(location.hostname) && navigator.sendBeacon){
+    try{
+      var q = new URLSearchParams(location.search);
+      navigator.sendBeacon(URL, JSON.stringify({type: 'view', page: location.pathname, ref: document.referrer, utm: q.get('utm_source') || '', w: window.innerWidth}));
+    }catch(err){}
+  }
+})();
+</script>
 </body>
 </html>

@@ -1,2 +1,4 @@
 User-agent: *
 Disallow: /panel-gabinetu/
+
+Sitemap: https://rybakowa-clinic.pl/sitemap.xml

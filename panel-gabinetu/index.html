@@ -2,97 +2,308 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#26221E">
 <title>Panel gabinetu — Rybakowa Estetycznie</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2326221E'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%23E7AE1E'%3ER%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--ink:#26221E;--soft:#726A60;--line:#F1DFA8;--gold:#E7AE1E;--deep:#B9840F;--pale:#FCF1CE;--bg:#F7F4EE;--ok:#2F7D4F;--bad:#B4442F;}
-  *{box-sizing:border-box;}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;}
-  .wrap{max-width:980px;margin:0 auto;padding:22px 16px 60px;}
-  header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px;}
-  .logo{font-family:Fraunces,Georgia,serif;font-size:1.45rem;}
-  .logo em{color:var(--gold);}
-  .sub{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--deep);font-weight:700;}
-  nav{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:5px;margin-bottom:18px;position:sticky;top:8px;z-index:2;}
-  nav button{flex:1;border:0;background:none;font:inherit;font-weight:700;font-size:.9rem;padding:11px 8px;border-radius:4px;color:var(--soft);cursor:pointer;}
-  nav button.on{background:var(--pale);color:var(--ink);}
-  .card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:20px;margin-bottom:16px;}
-  h2{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:1.45rem;margin:0 0 4px;}
-  .hint{color:var(--soft);font-size:.88rem;line-height:1.55;margin:0 0 16px;}
-  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px;}
-  .tile{background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px;}
-  .tile b{display:block;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:2rem;line-height:1.1;}
-  .tile span{font-size:.8rem;color:var(--soft);}
-  .chart{display:flex;align-items:flex-end;gap:3px;height:150px;padding-top:10px;}
-  .bar{flex:1;background:var(--gold);border-radius:2px 2px 0 0;min-height:2px;position:relative;}
-  .bar:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:.72rem;padding:3px 6px;border-radius:3px;white-space:nowrap;margin-bottom:4px;}
-  .axis{display:flex;justify-content:space-between;font-size:.72rem;color:var(--soft);margin-top:6px;}
-  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
-  .list{list-style:none;margin:0;padding:0;}
-  .list li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #F4ECD6;font-size:.92rem;}
-  .list li:last-child{border-bottom:0;}
-  .list .n{font-weight:700;}
-  .empty{color:var(--soft);font-size:.9rem;font-style:italic;}
-  label{display:block;font-size:.8rem;font-weight:700;margin:0 0 6px;}
-  .f{margin-bottom:14px;}
-  input,select,textarea{width:100%;font:inherit;font-size:1rem;padding:12px 13px;border:1px solid #E6DCC4;border-radius:4px;background:#FFFDF8;color:var(--ink);}
-  input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:0;border-color:var(--gold);}
-  textarea{min-height:84px;resize:vertical;}
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-  @media (max-width:560px){.row{grid-template-columns:1fr;}}
-  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
-  .chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 12px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;}
-  .chip:hover{background:var(--pale);}
-  .seg{display:flex;gap:8px;flex-wrap:wrap;}
-  .seg label{flex:1;min-width:150px;margin:0;border:1px solid #E6DCC4;border-radius:4px;padding:12px;font-weight:600;font-size:.9rem;cursor:pointer;display:flex;gap:8px;align-items:center;}
-  .seg input{width:auto;}
-  .seg label:has(input:checked){border-color:var(--gold);background:var(--pale);}
-  .check{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:.88rem;line-height:1.5;}
-  .check input{width:auto;margin-top:3px;}
-  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
-  .btn{border:0;background:var(--gold);color:#2A2015;font:inherit;font-weight:700;font-size:.85rem;letter-spacing:.03em;text-transform:uppercase;padding:14px 22px;border-radius:3px;cursor:pointer;}
-  .btn:hover{background:var(--deep);}
-  .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink);}
-  .btn.ghost:hover{background:var(--pale);}
-  .btn[disabled]{opacity:.55;cursor:wait;}
-  .msg{margin-top:12px;font-size:.9rem;font-weight:600;}
-  .msg.ok{color:var(--ok);} .msg.bad{color:var(--bad);}
-  iframe{width:100%;height:620px;border:1px solid var(--line);border-radius:6px;background:var(--bg);margin-top:14px;}
-  table{width:100%;border-collapse:collapse;font-size:.88rem;}
-  th{text-align:left;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--deep);padding:8px 6px;border-bottom:1px solid var(--line);}
-  td{padding:10px 6px;border-bottom:1px solid #F4ECD6;vertical-align:top;}
-  .scroll{overflow-x:auto;}
-  .pill{display:inline-block;padding:3px 9px;border-radius:20px;font-size:.74rem;font-weight:700;background:#EEECE8;color:var(--soft);}
-  .pill.yes{background:var(--pale);color:var(--deep);}
-  .pill.used{background:#E3F1E8;color:var(--ok);}
-  .result{margin-top:14px;padding:14px;border-radius:4px;background:var(--bg);font-size:.92rem;line-height:1.6;}
-  .result b.big{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:1.4rem;}
-  .loading{color:var(--soft);padding:40px 0;text-align:center;}
-  [hidden]{display:none !important;}
+:root{
+  --ink:#26221E; --ink2:#3A342E; --soft:#7A7166; --mute:#A79E92; --line:#ECE5D9; --line2:#F3EEE5;
+  --bg:#F6F3EE; --card:#FFFFFF; --gold:#E7AE1E; --deep:#B9840F; --pale:#FCF1CE; --blush:#F3E6DB; --blushInk:#8A5A3C;
+  --green:#2F7D55; --greenBg:#E5F3EA; --red:#B3452F; --redBg:#FBE9E4;
+  --r:18px; --sh:0 1px 2px rgba(38,34,30,.04), 0 8px 24px -12px rgba(38,34,30,.12);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;}
+body{font-family:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;}
+button,input,select,textarea{font:inherit;color:inherit;}
+[hidden]{display:none !important;}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;}
+.serif{font-family:Fraunces,Georgia,serif;font-weight:400;}
+.logo{font-family:Fraunces,Georgia,serif;font-size:1.35rem;letter-spacing:.01em;}
+.logo em{font-style:italic;color:var(--gold);}
 
-  .head-actions{display:flex;gap:8px;align-items:center;}
-  .link-btn{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 14px;font:inherit;font-size:.8rem;font-weight:600;color:var(--ink);cursor:pointer;}
-  .link-btn:hover{background:var(--pale);}
-  .gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;}
-  .gate-card{width:100%;max-width:420px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:6px;padding:30px 26px;}
-  .gate-card .logo{display:block;margin-bottom:22px;}
-  .gate-card h1{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:1.9rem;line-height:1.15;margin:0 0 8px;}
-  .gate-card .btn{width:100%;margin-top:6px;}
-  .pw{position:relative;}
-  .pw input{padding-right:64px;}
-  .pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;font:inherit;font-size:.78rem;font-weight:700;color:var(--deep);cursor:pointer;padding:6px;}
-  .small{font-size:.8rem;color:var(--soft);line-height:1.55;margin:16px 0 0;}
-  .domain{font-size:.72rem;letter-spacing:.12em;color:var(--soft);margin-top:18px;text-align:center;}
+/* ---------- logowanie ---------- */
+.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;
+  background:radial-gradient(1200px 600px at 10% -10%, #FBEFCB 0%, transparent 60%), radial-gradient(900px 500px at 110% 110%, #F3E6DB 0%, transparent 55%), var(--bg);}
+.gate-card{width:100%;max-width:430px;background:#fff;border-radius:24px;padding:34px 30px 26px;box-shadow:0 30px 60px -30px rgba(38,34,30,.35), 0 0 0 1px rgba(38,34,30,.04);}
+.gate-card .logo{display:block;margin-bottom:26px;font-size:1.5rem;}
+.gate-card h1{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:2rem;line-height:1.15;margin:0 0 8px;}
+.eyebrow{font-size:.7rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--deep);}
+.hint{color:var(--soft);font-size:.88rem;margin:0 0 16px;}
+.small{font-size:.8rem;color:var(--soft);line-height:1.55;margin:16px 0 0;}
+.domain{font-size:.72rem;letter-spacing:.12em;color:var(--mute);margin-top:22px;text-align:center;}
+
+/* ---------- formularze ---------- */
+.f{margin-bottom:14px;}
+.f label:not(.check){display:block;font-size:.78rem;font-weight:700;color:var(--ink2);margin-bottom:6px;}
+input:not([type=radio]):not([type=checkbox]),select,textarea{width:100%;border:1px solid var(--line);background:#FDFCFA;border-radius:12px;padding:11px 13px;outline:none;transition:border-color .15s, box-shadow .15s;}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(231,174,30,.15);background:#fff;}
+textarea{min-height:84px;resize:vertical;}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.pw{position:relative;}
+.pw input{padding-right:70px !important;}
+.pw .eye{position:absolute;right:6px;bottom:5px;border:0;background:none;font-size:.76rem;font-weight:700;color:var(--deep);cursor:pointer;padding:7px 8px;border-radius:8px;}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;cursor:pointer;}
+.check input{margin-top:3px;accent-color:var(--ink);}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:var(--ink);color:#fff;border-radius:12px;padding:12px 20px;font-weight:700;font-size:.9rem;cursor:pointer;transition:transform .1s, background .15s, opacity .15s;}
+.btn:hover{background:#000;}
+.btn:active{transform:scale(.98);}
+.btn:disabled{opacity:.55;cursor:default;}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);}
+.btn.ghost:hover{background:var(--line2);}
+.btn.gold{background:var(--gold);color:var(--ink);}
+.btn.gold:hover{background:#DDA314;}
+.gate-card .btn{width:100%;margin-top:6px;padding:14px;}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+.msg{margin-top:12px;padding:10px 13px;border-radius:12px;font-size:.86rem;}
+.msg.ok{background:var(--greenBg);color:var(--green);}
+.msg.bad{background:var(--redBg);color:var(--red);}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.chip{border:0;background:var(--line2);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:700;cursor:pointer;}
+.chip:hover{background:var(--pale);}
+.seg{display:inline-flex;background:var(--line2);border-radius:12px;padding:4px;gap:2px;flex-wrap:wrap;}
+.seg label,.seg button{display:flex;align-items:center;gap:6px;border:0;background:none;border-radius:9px;padding:7px 13px;font-size:.84rem;font-weight:700;color:var(--soft);cursor:pointer;margin:0 !important;}
+.seg input{position:absolute;opacity:0;pointer-events:none;}
+.seg label:has(input:checked),.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(38,34,30,.12);}
+
+/* ---------- układ ---------- */
+.shell{display:grid;grid-template-columns:252px 1fr;min-height:100vh;}
+.side{position:sticky;top:0;height:100vh;background:var(--ink);color:#EDE6DA;padding:26px 16px 20px;display:flex;flex-direction:column;}
+.side .logo{color:#fff;padding:0 10px;}
+.side .tag{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#A39A8C;padding:4px 10px 0;}
+.menu{display:flex;flex-direction:column;gap:4px;margin-top:30px;}
+.menu button,.side-foot button,.side-foot a{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:#CFC6B8;text-decoration:none;text-align:left;padding:11px 12px;border-radius:12px;font-weight:600;font-size:.92rem;cursor:pointer;transition:background .15s,color .15s;}
+.menu button:hover,.side-foot button:hover,.side-foot a:hover{background:rgba(255,255,255,.06);color:#fff;}
+.menu button.on{background:rgba(231,174,30,.14);color:#fff;}
+.menu button.on svg{color:var(--gold);}
+.side-foot{margin-top:auto;border-top:1px solid rgba(255,255,255,.08);padding-top:12px;display:flex;flex-direction:column;gap:2px;}
+.side-foot a{font-size:.82rem;color:#A39A8C;}
+.main{min-width:0;padding:30px 36px 60px;}
+.topbar{display:none;}
+.tabbar{display:none;}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px;}
+.page-head h1{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:2.1rem;line-height:1.1;margin:4px 0 0;}
+.head-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;min-width:40px;padding:0 12px;border:0;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;font-weight:700;font-size:.84rem;}
+.icon-btn:hover{background:var(--line2);}
+.icon-btn.spin svg{animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.updated{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--soft);margin:-8px 0 20px;}
+.dot{width:8px;height:8px;border-radius:50%;background:#3BA56C;box-shadow:0 0 0 4px rgba(59,165,108,.15);}
+
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:22px 22px 20px;min-width:0;}
+.card h2{font-size:1rem;font-weight:800;margin:0 0 2px;letter-spacing:-.005em;}
+.card .sub{font-size:.8rem;color:var(--soft);margin:0 0 16px;}
+.grid{display:grid;gap:16px;margin-bottom:16px;}
+.g-kpi{grid-template-columns:repeat(3,1fr);}
+.g-2{grid-template-columns:1.25fr 1fr;}
+.g-2e{grid-template-columns:1fr 1fr;}
+.loading{padding:60px 0;text-align:center;color:var(--soft);}
+.skeleton{opacity:.45;pointer-events:none;transition:opacity .2s;}
+
+/* KPI */
+.kpi{position:relative;overflow:hidden;}
+.kpi .k-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.kpi .k-label{font-size:.8rem;font-weight:700;color:var(--soft);}
+.kpi .k-ico{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--line2);color:var(--ink2);}
+.kpi .k-ico svg{width:18px;height:18px;}
+.kpi.hero{background:linear-gradient(135deg,#2E2924 0%,#26221E 60%,#3A2E1C 100%);color:#fff;}
+.kpi.hero .k-label{color:#CFC6B8;}
+.kpi.hero .k-ico{background:rgba(231,174,30,.18);color:var(--gold);}
+.kpi .k-num{font-family:Fraunces,Georgia,serif;font-size:2.4rem;line-height:1;margin:14px 0 10px;letter-spacing:-.01em;}
+.kpi .k-foot{display:flex;align-items:center;gap:8px;font-size:.76rem;color:var(--mute);flex-wrap:wrap;}
+.kpi.hero .k-foot{color:#A39A8C;}
+.d{display:inline-flex;align-items:center;gap:3px;border-radius:999px;padding:3px 8px;font-weight:800;font-size:.74rem;}
+.d.up{background:var(--greenBg);color:var(--green);}
+.d.down{background:var(--redBg);color:var(--red);}
+.d.flat{background:var(--line2);color:var(--soft);}
+.kpi.hero .d.up{background:rgba(59,165,108,.2);color:#7FD8A6;}
+.kpi.hero .d.down{background:rgba(220,90,60,.2);color:#F3A08B;}
+.kpi.hero .d.flat{background:rgba(255,255,255,.08);color:#CFC6B8;}
+
+/* wykres */
+.chart-wrap{position:relative;}
+.chart-legend{display:flex;gap:16px;font-size:.78rem;color:var(--soft);flex-wrap:wrap;}
+.chart-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;}
+#chart svg{display:block;width:100%;}
+#chart text{font-family:Manrope,sans-serif;font-size:11px;fill:var(--mute);}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:10px;padding:8px 11px;font-size:.78rem;line-height:1.4;white-space:nowrap;transform:translate(-50%,-110%);box-shadow:0 8px 20px -6px rgba(0,0,0,.35);}
+.tip b{color:var(--gold);}
+.empty-note{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--soft);font-size:.88rem;padding:20px;}
+
+/* lejek */
+.funnel{display:flex;flex-direction:column;gap:14px;}
+.fn-row .fn-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.86rem;margin-bottom:6px;}
+.fn-row .fn-top b{font-size:1.05rem;}
+.fn-row .fn-top span.p{color:var(--soft);font-size:.76rem;font-weight:700;margin-left:6px;}
+.fn-bar{height:12px;border-radius:999px;background:var(--line2);overflow:hidden;}
+.fn-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold),#F0C75A);transition:width .6s cubic-bezier(.2,.8,.2,1);}
+.fn-row:last-child .fn-bar i{background:linear-gradient(90deg,var(--ink),#5A4F44);}
+.fn-note{margin-top:16px;padding:12px 14px;border-radius:12px;background:var(--pale);font-size:.84rem;color:#6B5310;}
+
+/* kliknięcia */
+.clicks{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.click{border-radius:14px;background:var(--line2);padding:14px;display:flex;flex-direction:column;gap:10px;}
+.click .c-ico{width:34px;height:34px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--deep);}
+.click .c-ico svg{width:18px;height:18px;}
+.click b{font-family:Fraunces,Georgia,serif;font-size:1.7rem;font-weight:400;line-height:1;}
+.click span{font-size:.78rem;color:var(--soft);font-weight:600;}
+
+/* listy z paskami */
+.bars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;}
+.bars li .b-top{display:flex;justify-content:space-between;gap:10px;font-size:.86rem;margin-bottom:5px;}
+.bars li .b-top b{font-weight:800;}
+.bars li .b-top em{font-style:normal;color:var(--mute);font-size:.76rem;margin-left:6px;}
+.bars .track{height:8px;border-radius:999px;background:var(--line2);overflow:hidden;}
+.bars .track i{display:block;height:100%;border-radius:999px;background:var(--ink);}
+.bars.gold .track i{background:var(--gold);}
+.bars .empty,.empty{color:var(--mute);font-size:.86rem;}
+
+/* urządzenia */
+.stack{display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--line2);margin:6px 0 16px;}
+.stack i{display:block;height:100%;}
+.legend{display:flex;flex-direction:column;gap:10px;}
+.legend div{display:flex;align-items:center;gap:10px;font-size:.88rem;}
+.legend div i{width:10px;height:10px;border-radius:3px;}
+.legend div b{margin-left:auto;}
+.legend div em{font-style:normal;color:var(--mute);font-size:.78rem;width:42px;text-align:right;}
+
+/* godziny */
+.hours{display:flex;align-items:flex-end;gap:3px;height:110px;}
+.hours i{flex:1;background:var(--line);border-radius:4px 4px 2px 2px;min-height:3px;position:relative;}
+.hours i.top{background:var(--gold);}
+.hours-ax{display:flex;justify-content:space-between;font-size:.72rem;color:var(--mute);margin-top:6px;}
+.peak{margin-top:12px;font-size:.84rem;color:var(--soft);}
+.peak b{color:var(--ink);}
+
+.foot-note{display:flex;gap:10px;align-items:flex-start;font-size:.8rem;color:var(--soft);margin-top:8px;padding:0 4px;}
+.foot-note svg{width:16px;height:16px;margin-top:2px;color:var(--mute);}
+
+/* tabele */
+.scroll{overflow-x:auto;margin:0 -22px;padding:0 22px;}
+table{width:100%;border-collapse:collapse;font-size:.86rem;}
+th{text-align:left;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:800;padding:10px 10px;border-bottom:1px solid var(--line);white-space:nowrap;}
+td{padding:12px 10px;border-bottom:1px solid var(--line2);vertical-align:top;}
+tr:last-child td{border-bottom:0;}
+td .muted{color:var(--soft);font-size:.8rem;}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:.74rem;font-weight:800;background:var(--line2);color:var(--soft);white-space:nowrap;}
+.pill.yes{background:var(--greenBg);color:var(--green);}
+.pill.used{background:var(--pale);color:#8A6A10;}
+.search{position:relative;margin-bottom:6px;}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--mute);}
+.search input{padding-left:38px !important;}
+.mini-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:16px;}
+.result{margin-top:14px;padding:16px;border-radius:14px;background:var(--line2);font-size:.9rem;line-height:1.7;}
+.result .big{font-family:Fraunces,Georgia,serif;font-size:1.6rem;font-weight:400;}
+.code-row{display:flex;gap:10px;}
+.code-row input{text-transform:uppercase;letter-spacing:.06em;font-weight:700;}
+iframe#rFrame{width:100%;height:560px;border:1px solid var(--line);border-radius:14px;margin-top:16px;background:#fff;}
+
+/* okno: zmiana hasła */
+.modal{position:fixed;inset:0;background:rgba(38,34,30,.45);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50;}
+.modal .card{width:100%;max-width:440px;padding:26px;}
+.modal h2{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:1.6rem;margin-bottom:6px;}
+.modal .x{float:right;border:0;background:none;font-size:1.4rem;line-height:1;cursor:pointer;color:var(--soft);}
+
+@media (max-width:1180px){
+  .g-kpi{grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width:960px){
+  .shell{grid-template-columns:1fr;}
+  .side{display:none;}
+  .main{padding:0 16px calc(96px + env(safe-area-inset-bottom));}
+  .topbar{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;margin:0 -16px 18px;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top));background:rgba(246,243,238,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+  .topbar .logo{font-size:1.15rem;}
+  .topbar .tb-btns{display:flex;gap:6px;}
+  .topbar .icon-btn{height:36px;min-width:36px;padding:0 9px;}
+  .tabbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;background:var(--ink);border-radius:20px;padding:6px;box-shadow:0 16px 40px -12px rgba(0,0,0,.45);}
+  .tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:#A39A8C;font-size:.7rem;font-weight:700;padding:8px 4px;border-radius:14px;cursor:pointer;}
+  .tabbar button.on{background:rgba(231,174,30,.16);color:#fff;}
+  .tabbar button.on svg{color:var(--gold);}
+  .g-2,.g-2e{grid-template-columns:1fr;}
+  .page-head h1{font-size:1.75rem;}
+}
+@media (max-width:560px){
+  .g-kpi{grid-template-columns:1fr 1fr;gap:10px;}
+  .grid{gap:12px;margin-bottom:12px;}
+  .card{padding:18px 16px;}
+  .scroll{margin:0 -16px;padding:0 16px;}
+  .kpi .k-num{font-size:1.9rem;margin:10px 0 8px;}
+  .kpi .k-ico{display:none;}
+  .kpi.hero{grid-column:1 / -1;}
+  .row{grid-template-columns:1fr;gap:0;}
+  .head-tools{width:100%;justify-content:space-between;}
+}
+
+/* ---------- animacje ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985);}to{opacity:1;transform:none;}}
+@keyframes fade{from{opacity:0;}to{opacity:1;}}
+@keyframes grow{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+@keyframes growY{from{transform:scaleY(0);}to{transform:scaleY(1);}}
+@keyframes pop{0%{transform:scale(.6);opacity:0;}70%{transform:scale(1.15);}100%{transform:scale(1);opacity:1;}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(59,165,108,.15);}50%{box-shadow:0 0 0 8px rgba(59,165,108,.05);}}
+@keyframes shimmer{from{background-position:-400px 0;}to{background-position:400px 0;}}
+.anim .card,.anim .kpi{animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 60ms);}
+.anim .page-head,.anim .updated{animation:fade .5s ease both;}
+.fn-bar i,.bars .track i,.stack i{transform-origin:left center;animation:grow .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 80ms + 150ms);}
+.hours i{transform-origin:bottom center;animation:growY .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 18ms + 200ms);}
+.click .c-ico{transition:transform .25s cubic-bezier(.2,.8,.2,1), background .2s;}
+.click:hover .c-ico{transform:scale(1.12) rotate(-6deg);background:var(--pale);}
+.kpi{transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s;}
+.kpi:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(38,34,30,.05), 0 18px 34px -16px rgba(38,34,30,.28);}
+.kpi.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle, rgba(231,174,30,.28), transparent 70%);animation:fade 1.2s ease both;}
+.dot{animation:pulse 2.4s ease-in-out infinite;}
+.chart-line{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.3s cubic-bezier(.4,0,.2,1) forwards .15s;}
+@keyframes draw{to{stroke-dashoffset:0;}}
+.chart-area{opacity:0;animation:fade .9s ease forwards .7s;}
+.chart-mark{transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.2,.8,.2,1) both;}
+.tip{transition:left .12s ease, top .12s ease, opacity .15s;}
+.menu button,.tabbar button{transition:background .2s, color .2s, transform .15s;}
+.menu button:active,.tabbar button:active{transform:scale(.96);}
+.menu button svg{transition:transform .25s cubic-bezier(.2,.8,.2,1), color .2s;}
+.menu button:hover svg{transform:translateX(2px);}
+.loading span{display:inline-block;width:220px;height:10px;border-radius:999px;background:linear-gradient(90deg,var(--line2) 0%,#fff 50%,var(--line2) 100%);background-size:400px 100%;animation:shimmer 1.2s linear infinite;}
+.gate-card{animation:rise .7s cubic-bezier(.2,.8,.2,1) both;}
+.modal{animation:fade .2s ease both;}
+.modal .card{animation:rise .35s cubic-bezier(.2,.8,.2,1) both;}
+.msg{animation:rise .3s ease both;}
+.result{animation:rise .35s ease both;}
+.skeleton{opacity:.45;}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;}
+  .chart-line{stroke-dashoffset:0;}
+  .chart-area{opacity:1;}
+}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-stats" viewBox="0 0 24 24"><path d="M3 21h18M6 17v-5M11 17V7M16 17v-8M21 17V4"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4.1a4 4 0 0 1 0 7.8M22 21c0-3-1.6-5-4-5.7"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2M17 6l3 3M14 9l2 2"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-form" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+</svg>
+
 <div class="gate" id="gate">
   <div class="gate-card">
     <span class="logo">Rybakowa <em>Estetycznie</em></span>
@@ -100,9 +311,9 @@
     <div id="gLoading" class="hint">Wczytuję…</div>
 
     <form id="gLogin" hidden>
-      <div class="sub" style="margin-bottom:10px">Panel gabinetu</div>
-      <h1>Zaloguj się</h1>
-      <p class="hint">Statystyki strony, baza klientek i rabaty.</p>
+      <div class="eyebrow" style="margin-bottom:10px">Panel gabinetu</div>
+      <h1>Witaj ponownie</h1>
+      <p class="hint">Statystyki strony, baza klientek i rabaty — w jednym miejscu.</p>
       <div class="f pw"><label for="lPass">Hasło</label><input id="lPass" type="password" autocomplete="current-password"><button type="button" class="eye">Pokaż</button></div>
       <button class="btn" type="submit" id="lBtn">Zaloguj się</button>
       <div class="msg" id="lMsg" hidden></div>
@@ -110,7 +321,7 @@
     </form>
 
     <form id="gSetup" hidden>
-      <div class="sub" style="margin-bottom:10px">Panel gabinetu</div>
+      <div class="eyebrow" style="margin-bottom:10px">Panel gabinetu</div>
       <h1>Ustaw swoje hasło</h1>
       <p class="hint">Hasło znasz tylko Ty: nie widzi go nikt, także Jakub. Zapisz je w bezpiecznym miejscu.</p>
       <div class="f" id="sInviteBox"><label for="sInvite">Kod z zaproszenia</label><input id="sInvite" autocomplete="off"></div>
@@ -124,154 +335,221 @@
   </div>
 </div>
 
-<div id="app" hidden>
-
-<div class="wrap">
-  <header>
+<div id="app" class="shell" hidden>
+  <aside class="side">
     <div class="logo">Rybakowa <em>Estetycznie</em></div>
-    <div class="head-actions">
-      <span class="sub">Panel gabinetu</span>
-      <button class="link-btn" id="accBtn" type="button">Zmień hasło</button>
-      <button class="link-btn" id="outBtn" type="button">Wyloguj</button>
+    <div class="tag">Panel gabinetu</div>
+    <nav class="menu">
+      <button data-tab="stats" class="on"><svg class="i"><use href="#i-stats"/></svg>Statystyki</button>
+      <button data-tab="rabaty"><svg class="i"><use href="#i-tag"/></svg>Rabaty</button>
+      <button data-tab="baza"><svg class="i"><use href="#i-users"/></svg>Baza klientek</button>
+    </nav>
+    <div class="side-foot">
+      <button type="button" class="accBtn"><svg class="i"><use href="#i-key"/></svg>Zmień hasło</button>
+      <button type="button" class="outBtn"><svg class="i"><use href="#i-out"/></svg>Wyloguj</button>
+      <a href="/" target="_blank" rel="noopener"><svg class="i"><use href="#i-ext"/></svg>rybakowa-clinic.pl</a>
     </div>
-  </header>
+  </aside>
 
-  <div class="card" id="account" hidden>
+  <main class="main">
+    <div class="topbar">
+      <div class="logo">Rybakowa <em>Estetycznie</em></div>
+      <div class="tb-btns">
+        <button type="button" class="icon-btn accBtn" aria-label="Zmień hasło"><svg class="i"><use href="#i-key"/></svg></button>
+        <button type="button" class="icon-btn outBtn" aria-label="Wyloguj"><svg class="i"><use href="#i-out"/></svg></button>
+      </div>
+    </div>
+
+    <div id="loading" class="loading">Wczytuję dane…</div>
+
+    <!-- STATYSTYKI -->
+    <section id="tab-stats" hidden>
+      <div class="page-head">
+        <div><div class="eyebrow">Statystyki strony</div><h1>Jak radzi sobie strona</h1></div>
+        <div class="head-tools">
+          <div class="seg" id="period">
+            <button type="button" data-d="7">7 dni</button>
+            <button type="button" data-d="30" class="on">30 dni</button>
+            <button type="button" data-d="90">90 dni</button>
+          </div>
+          <button type="button" class="icon-btn" id="refresh" title="Odśwież teraz"><svg class="i"><use href="#i-refresh"/></svg><span>Odśwież</span></button>
+        </div>
+      </div>
+      <div class="updated"><span class="dot"></span><span id="updated">—</span></div>
+
+      <div id="statsBody">
+        <div class="grid g-kpi" id="kpis"></div>
+
+        <div class="grid">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start">
+              <div><h2>Wejścia na stronę</h2><p class="sub" id="chartSub">Każdy dzień z wybranego okresu</p></div>
+              <div class="chart-legend"><span><i style="background:var(--gold)"></i>wejścia</span><span><i style="background:var(--ink);border-radius:50%"></i>dzień z formularzem</span></div>
+            </div>
+            <div class="chart-wrap"><div id="chart"></div><div class="tip" id="tip" hidden></div></div>
+          </div>
+        </div>
+
+        <div class="grid g-2">
+          <div class="card">
+            <h2>Ścieżka klientki</h2>
+            <p class="sub">Od wejścia na stronę do wysłanego formularza</p>
+            <div class="funnel" id="funnel"></div>
+            <div class="fn-note" id="fnNote" hidden></div>
+          </div>
+          <div class="card">
+            <h2>Kliknięcia w kontakt</h2>
+            <p class="sub">Ile razy ktoś kliknął, żeby się umówić lub odezwać</p>
+            <div class="clicks" id="clicks"></div>
+          </div>
+        </div>
+
+        <div class="grid g-2e">
+          <div class="card"><h2>Skąd przychodzą</h2><p class="sub">Strona, z której ktoś wszedł</p><ul class="bars" id="lSources"></ul></div>
+          <div class="card"><h2>Najczęściej oglądane zabiegi</h2><p class="sub">Ile razy ktoś otworzył opis zabiegu</p><ul class="bars gold" id="lTreat"></ul></div>
+        </div>
+
+        <div class="grid g-2e">
+          <div class="card"><h2>Urządzenia</h2><p class="sub">Na czym oglądają stronę</p><div class="stack" id="devStack"></div><div class="legend" id="devLegend"></div></div>
+          <div class="card"><h2>Pory dnia</h2><p class="sub">O której godzinie wchodzą na stronę</p><div class="hours" id="hours"></div><div class="hours-ax"><span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>23:00</span></div><div class="peak" id="peak"></div></div>
+        </div>
+      </div>
+
+      <div class="foot-note"><svg class="i"><use href="#i-shield"/></svg><span>Statystyki bez ciasteczek: nie zbieramy danych osobowych odwiedzających. Odświeżenia strony i Twoje wejścia z tego urządzenia nie są liczone.</span></div>
+    </section>
+
+    <!-- RABATY -->
+    <section id="tab-rabaty" hidden>
+      <div class="page-head"><div><div class="eyebrow">Rabaty</div><h1>Kody rabatowe</h1></div></div>
+      <div class="grid g-2">
+        <div class="card">
+          <h2>Wyślij rabat</h2>
+          <p class="sub">Każda osoba dostaje własny kod. Wysyłaj tylko do osób, które zgodziły się na takie maile.</p>
+          <div class="f"><div class="seg">
+            <label><input type="radio" name="target" value="one" checked> Jedna osoba</label>
+            <label><input type="radio" name="target" value="all"> <span id="allLabel">Wszyscy zapisani</span></label>
+          </div></div>
+          <div id="oneFields">
+            <div class="row">
+              <div class="f"><label for="rName">Imię</label><input id="rName" placeholder="np. Anna"></div>
+              <div class="f"><label for="rEmail">E-mail</label><input id="rEmail" type="email" placeholder="adres@gmail.com" list="emails"><datalist id="emails"></datalist></div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="f">
+              <label for="rValue">Rabat</label>
+              <input id="rValue" placeholder="np. 15% albo 50 zł">
+              <div class="chips"><button type="button" class="chip" data-v="10%">10%</button><button type="button" class="chip" data-v="15%">15%</button><button type="button" class="chip" data-v="20%">20%</button><button type="button" class="chip" data-v="50 zł">50 zł</button><button type="button" class="chip" data-v="100 zł">100 zł</button></div>
+            </div>
+            <div class="f"><label for="rWhat">Na co</label><select id="rWhat"></select></div>
+          </div>
+          <div class="row">
+            <div class="f"><label for="rUntil">Ważny do</label><input id="rUntil" type="date"></div>
+            <div class="f"></div>
+          </div>
+          <div class="f"><label for="rNote">Kilka słów od Ciebie (nieobowiązkowo)</label><textarea id="rNote" placeholder="np. Dziękuję, że jesteś ze mną! Do zobaczenia w gabinecie."></textarea></div>
+          <div class="btns">
+            <button type="button" class="btn ghost" id="rPreview"><svg class="i"><use href="#i-eye"/></svg>Podgląd maila</button>
+            <button type="button" class="btn" id="rSend"><svg class="i"><use href="#i-mail"/></svg>Wyślij rabat</button>
+          </div>
+          <div id="rMsg" class="msg" hidden></div>
+          <iframe id="rFrame" hidden title="Podgląd maila"></iframe>
+        </div>
+
+        <div>
+          <div class="card" style="margin-bottom:16px">
+            <h2>Sprawdź kod</h2>
+            <p class="sub">Klientka podaje kod przy wizycie: wpisz go i oznacz jako wykorzystany.</p>
+            <div class="code-row"><input id="cCode" placeholder="np. RYB-7K3Q" autocapitalize="characters"><button type="button" class="btn" id="cCheck">Sprawdź</button></div>
+            <div id="cResult" class="result" hidden></div>
+          </div>
+          <div class="card">
+            <h2>Ostatnio wysłane</h2>
+            <p class="sub">15 ostatnich kodów</p>
+            <div class="scroll"><table><thead><tr><th>Kod</th><th>Dla kogo</th><th>Rabat</th><th>Status</th></tr></thead><tbody id="codesBody"></tbody></table></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAZA -->
+    <section id="tab-baza" hidden>
+      <div class="page-head"><div><div class="eyebrow">Baza klientek</div><h1>Twoje klientki</h1></div></div>
+      <div class="mini-kpis">
+        <div class="card kpi hero"><div class="k-top"><span class="k-label">Osób w bazie</span><span class="k-ico"><svg class="i"><use href="#i-users"/></svg></span></div><div class="k-num" id="bAll">0</div></div>
+        <div class="card kpi"><div class="k-top"><span class="k-label">Zapisanych na rabaty</span><span class="k-ico"><svg class="i"><use href="#i-heart"/></svg></span></div><div class="k-num" id="bYes">0</div></div>
+      </div>
+      <div class="grid g-2">
+        <div class="card">
+          <h2>Wszystkie osoby</h2>
+          <p class="sub">Najnowsze na górze</p>
+          <div class="search"><svg class="i"><use href="#i-search"/></svg><input id="bSearch" placeholder="Szukaj po imieniu, mailu albo telefonie"></div>
+          <div class="scroll"><table><thead><tr><th>Imię</th><th>Kontakt</th><th>Rabaty</th><th>Skąd</th></tr></thead><tbody id="baseBody"></tbody></table></div>
+        </div>
+        <div class="card" style="align-self:start">
+          <h2>Dodaj osobę</h2>
+          <p class="sub">Np. klientkę z gabinetu, która chce dostawać rabaty mailem.</p>
+          <div class="f"><label for="aName">Imię</label><input id="aName"></div>
+          <div class="f"><label for="aEmail">E-mail</label><input id="aEmail" type="email"></div>
+          <div class="f"><label for="aPhone">Telefon (nieobowiązkowo)</label><input id="aPhone" type="tel"></div>
+          <div class="f"><label class="check"><input type="checkbox" id="aOk"> Klientka zgodziła się na maile z rabatami i nowościami</label></div>
+          <div class="btns"><button type="button" class="btn" id="aAdd">Dodaj do bazy</button></div>
+          <div id="aMsg" class="msg" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <button data-tab="stats" class="on"><svg class="i"><use href="#i-stats"/></svg>Statystyki</button>
+    <button data-tab="rabaty"><svg class="i"><use href="#i-tag"/></svg>Rabaty</button>
+    <button data-tab="baza"><svg class="i"><use href="#i-users"/></svg>Klientki</button>
+  </nav>
+</div>
+
+<div class="modal" id="account" hidden>
+  <div class="card">
+    <button type="button" class="x" id="accClose" aria-label="Zamknij">×</button>
     <h2>Zmień hasło</h2>
     <p class="hint">Po zmianie hasła inne urządzenia zostaną wylogowane.</p>
-    <div class="row">
-      <div class="f pw"><label for="cOld">Obecne hasło</label><input id="cOld" type="password" autocomplete="current-password"><button type="button" class="eye">Pokaż</button></div>
-      <div class="f"></div>
-    </div>
-    <div class="row">
-      <div class="f pw"><label for="cNew">Nowe hasło (min. 8 znaków)</label><input id="cNew" type="password" autocomplete="new-password"><button type="button" class="eye">Pokaż</button></div>
-      <div class="f pw"><label for="cNew2">Powtórz nowe hasło</label><input id="cNew2" type="password" autocomplete="new-password"><button type="button" class="eye">Pokaż</button></div>
-    </div>
+    <div class="f pw"><label for="cOld">Obecne hasło</label><input id="cOld" type="password" autocomplete="current-password"><button type="button" class="eye">Pokaż</button></div>
+    <div class="f pw"><label for="cNew">Nowe hasło (min. 8 znaków)</label><input id="cNew" type="password" autocomplete="new-password"><button type="button" class="eye">Pokaż</button></div>
+    <div class="f pw"><label for="cNew2">Powtórz nowe hasło</label><input id="cNew2" type="password" autocomplete="new-password"><button type="button" class="eye">Pokaż</button></div>
     <div class="btns"><button class="btn" id="cSave" type="button">Zapisz nowe hasło</button></div>
     <div id="cMsg" class="msg" hidden></div>
   </div>
-
-  <nav>
-    <button data-tab="stats" class="on">Statystyki</button>
-    <button data-tab="rabaty">Rabaty</button>
-    <button data-tab="baza">Baza klientek</button>
-  </nav>
-
-  <div id="loading" class="loading">Wczytuję dane…</div>
-
-  <!-- STATYSTYKI -->
-  <section id="tab-stats" hidden>
-    <div class="tiles">
-      <div class="tile"><b id="tToday">0</b><span>odsłon dziś</span></div>
-      <div class="tile"><b id="tWeek">0</b><span>odsłon w 7 dni</span></div>
-      <div class="tile"><b id="tMonth">0</b><span>odsłon w 30 dni</span></div>
-      <div class="tile"><b id="tForms">0</b><span>zgłoszeń z formularza (30 dni)</span></div>
-      <div class="tile"><b id="tContacts">0</b><span>nowych osób w bazie (30 dni)</span></div>
-    </div>
-    <div class="card">
-      <h2>Odsłony strony</h2>
-      <p class="hint">Ostatnie 30 dni. Najedź na słupek, żeby zobaczyć dzień.</p>
-      <div class="chart" id="chart"></div>
-      <div class="axis"><span id="axFrom"></span><span>dziś</span></div>
-    </div>
-    <div class="cols">
-      <div class="card"><h2>Skąd przychodzą</h2><p class="hint">30 dni</p><ul class="list" id="lSources"></ul></div>
-      <div class="card"><h2>Urządzenia</h2><p class="hint">30 dni</p><ul class="list" id="lDevices"></ul></div>
-      <div class="card"><h2>Oglądane zabiegi</h2><p class="hint">Ile razy ktoś otworzył opis zabiegu (30 dni)</p><ul class="list" id="lTreat"></ul></div>
-    </div>
-  </section>
-
-  <!-- RABATY -->
-  <section id="tab-rabaty" hidden>
-    <div class="card">
-      <h2>Sprawdź kod</h2>
-      <p class="hint">Klientka podaje kod przy wizycie: wpisz go, sprawdź i oznacz jako wykorzystany.</p>
-      <div class="row">
-        <div class="f"><input id="cCode" placeholder="np. RYB-7K3Q" autocapitalize="characters"></div>
-        <div class="btns" style="margin-top:0"><button class="btn ghost" id="cCheck">Sprawdź</button></div>
-      </div>
-      <div id="cResult" class="result" hidden></div>
-    </div>
-
-    <div class="card">
-      <h2>Wyślij rabat</h2>
-      <p class="hint">Każda osoba dostaje własny kod, a kod trafia do listy poniżej. Wysyłaj tylko do osób, które zgodziły się na takie maile.</p>
-      <div class="f seg">
-        <label><input type="radio" name="target" value="one" checked> Jedna osoba</label>
-        <label><input type="radio" name="target" value="all"> <span id="allLabel">Wszyscy zapisani</span></label>
-      </div>
-      <div id="oneFields">
-        <div class="row">
-          <div class="f"><label for="rName">Imię</label><input id="rName" placeholder="np. Anna"></div>
-          <div class="f"><label for="rEmail">E-mail</label><input id="rEmail" type="email" placeholder="adres@gmail.com" list="emails"><datalist id="emails"></datalist></div>
-        </div>
-      </div>
-      <div class="row">
-        <div class="f">
-          <label for="rValue">Rabat</label>
-          <input id="rValue" placeholder="np. 15% albo 50 zł">
-          <div class="chips"><button class="chip" data-v="10%">10%</button><button class="chip" data-v="15%">15%</button><button class="chip" data-v="20%">20%</button><button class="chip" data-v="50 zł">50 zł</button><button class="chip" data-v="100 zł">100 zł</button></div>
-        </div>
-        <div class="f"><label for="rWhat">Na co</label><select id="rWhat"></select></div>
-      </div>
-      <div class="row">
-        <div class="f"><label for="rUntil">Ważny do</label><input id="rUntil" type="date"></div>
-        <div class="f"></div>
-      </div>
-      <div class="f"><label for="rNote">Kilka słów od Ciebie (nieobowiązkowo)</label><textarea id="rNote" placeholder="np. Dziękuję, że jesteś ze mną! Do zobaczenia w gabinecie."></textarea></div>
-      <div class="btns">
-        <button class="btn ghost" id="rPreview">Podgląd maila</button>
-        <button class="btn" id="rSend">Wyślij rabat</button>
-      </div>
-      <div id="rMsg" class="msg" hidden></div>
-      <iframe id="rFrame" hidden title="Podgląd maila"></iframe>
-    </div>
-
-    <div class="card">
-      <h2>Ostatnio wysłane</h2>
-      <div class="scroll"><table><thead><tr><th>Kod</th><th>Dla kogo</th><th>Rabat</th><th>Ważny do</th><th>Status</th></tr></thead><tbody id="codesBody"></tbody></table></div>
-    </div>
-  </section>
-
-  <!-- BAZA -->
-  <section id="tab-baza" hidden>
-    <div class="tiles">
-      <div class="tile"><b id="bAll">0</b><span>osób w bazie</span></div>
-      <div class="tile"><b id="bYes">0</b><span>zapisanych na rabaty</span></div>
-    </div>
-    <div class="card">
-      <h2>Dodaj osobę</h2>
-      <p class="hint">Np. klientkę z gabinetu, która chce dostawać rabaty mailem.</p>
-      <div class="row">
-        <div class="f"><label for="aName">Imię</label><input id="aName"></div>
-        <div class="f"><label for="aEmail">E-mail</label><input id="aEmail" type="email"></div>
-      </div>
-      <div class="row">
-        <div class="f"><label for="aPhone">Telefon (nieobowiązkowo)</label><input id="aPhone" type="tel"></div>
-        <div class="f"></div>
-      </div>
-      <div class="f"><label class="check"><input type="checkbox" id="aOk"> Klientka zgodziła się na maile z rabatami i nowościami</label></div>
-      <div class="btns"><button class="btn" id="aAdd">Dodaj do bazy</button></div>
-      <div id="aMsg" class="msg" hidden></div>
-    </div>
-    <div class="card">
-      <h2>Wszystkie osoby</h2>
-      <div class="f"><input id="bSearch" placeholder="Szukaj po imieniu, mailu albo telefonie"></div>
-      <div class="scroll"><table><thead><tr><th>Imię</th><th>Kontakt</th><th>Rabaty</th><th>Skąd</th><th>Dodano</th></tr></thead><tbody id="baseBody"></tbody></table></div>
-    </div>
-  </section>
 </div>
-</div>
-
 <script>
 var API = 'https://script.google.com/macros/s/AKfycbwy24Tjm8A41dGC8ucUZoMkpWdgWyZqP74FuYFgNJnfXY6m-wrFxvt4sA-fQTUa/exec';
 var TOKEN_KEY = 'rybakowaPanel';
 var TOKEN = '';
 try { TOKEN = localStorage.getItem(TOKEN_KEY) || ''; } catch (e) {}
-var DATA = null;
+var DATA = null, STATS = null;
+var DAYS = 30;
+try { DAYS = +localStorage.getItem('rybakowaOkres') || 30; } catch (e) {}
+if ([7, 30, 90].indexOf(DAYS) < 0) DAYS = 30;
+var REFRESH_MS = 3 * 3600 * 1000;
+var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 function $(id){ return document.getElementById(id); }
+function $$(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function saveToken(t){ TOKEN = t || ''; try { if (TOKEN) localStorage.setItem(TOKEN_KEY, TOKEN); else localStorage.removeItem(TOKEN_KEY); } catch (e) {} }
+function fmt(n, dec){ return Number(n || 0).toLocaleString('pl-PL', { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 }); }
+function plural(n, one, few, many){
+  n = Math.abs(n);
+  if (n === 1) return one;
+  var d = n % 10, t = n % 100;
+  return (d >= 2 && d <= 4 && (t < 12 || t > 14)) ? few : many;
+}
+var MONTHS = ['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
+function plDate(s){
+  if(!s) return '';
+  var p = String(s).slice(0,10).split('-');
+  return p.length === 3 ? (+p[2]) + ' ' + MONTHS[+p[1]-1] + ' ' + p[0] : s;
+}
+function plDayShort(s){ var p = String(s).split('-'); return p.length === 3 ? (+p[2]) + ' ' + MONTHS[+p[1]-1] : s; }
+function icon(id){ return '<svg class="i"><use href="#i-' + id + '"/></svg>'; }
 
 function api(action, extra){
   var body = { type: 'panel', action: action, token: TOKEN };
@@ -290,7 +568,7 @@ function msg(el, text, ok){ el.hidden = !text; el.textContent = text || ''; el.c
 var invite = (location.hash.match(/zaproszenie=([A-Za-z0-9]+)/) || [])[1] || '';
 
 function showGate(which){
-  $('app').hidden = true; $('gate').hidden = false;
+  $('app').hidden = true; $('gate').hidden = false; $('account').hidden = true;
   $('gLoading').hidden = which !== 'loading';
   $('gLogin').hidden = which !== 'login';
   $('gSetup').hidden = which !== 'setup';
@@ -299,14 +577,17 @@ function showGate(which){
 }
 function enter(token){
   saveToken(token);
+  // wejścia z urządzenia gabinetu nie liczą się do statystyk strony
+  try { localStorage.setItem('rybakowaNieLicz', '1'); } catch (e) {}
   if (location.hash) history.replaceState(null, '', location.pathname);
   $('gate').hidden = true; $('app').hidden = false;
   $('loading').hidden = false;
+  $('loading').innerHTML = '<span></span><div style="margin-top:14px">Wczytuję dane…</div>';
   ['stats','rabaty','baza'].forEach(function(t){ $('tab-' + t).hidden = true; });
-  api('data').then(function(r){ render(r.data); }).catch(function(e){ $('loading').textContent = 'Nie udało się wczytać danych: ' + e; });
+  loadData(false).catch(function(e){ $('loading').textContent = 'Nie udało się wczytać danych: ' + e; });
 }
 
-document.querySelectorAll('.eye').forEach(function(b){
+$$('.eye').forEach(function(b){
   b.addEventListener('click', function(){
     var i = b.parentNode.querySelector('input');
     i.type = i.type === 'password' ? 'text' : 'password';
@@ -333,8 +614,11 @@ $('gSetup').addEventListener('submit', function(e){
     .then(function(){ b.disabled = false; b.textContent = 'Ustaw hasło i wejdź'; });
 });
 
-$('outBtn').addEventListener('click', function(){ saveToken(''); DATA = null; showGate('login'); });
-$('accBtn').addEventListener('click', function(){ $('account').hidden = !$('account').hidden; if (!$('account').hidden) $('cOld').focus(); });
+$$('.outBtn').forEach(function(b){ b.addEventListener('click', function(){ saveToken(''); DATA = STATS = null; showGate('login'); }); });
+$$('.accBtn').forEach(function(b){ b.addEventListener('click', function(){ $('account').hidden = false; msg($('cMsg'), ''); $('cOld').focus(); }); });
+$('accClose').addEventListener('click', function(){ $('account').hidden = true; });
+$('account').addEventListener('click', function(e){ if (e.target === $('account')) $('account').hidden = true; });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') $('account').hidden = true; });
 $('cSave').addEventListener('click', function(){
   var n1 = $('cNew').value, n2 = $('cNew2').value;
   if (n1.length < 8) { msg($('cMsg'), 'Nowe hasło musi mieć co najmniej 8 znaków.', false); return; }
@@ -346,37 +630,210 @@ $('cSave').addEventListener('click', function(){
   }).catch(function(err){ msg($('cMsg'), err, false); }).then(function(){ b.disabled = false; });
 });
 
-// ---------- panel ----------
-function list(el, items){
-  el.innerHTML = items.length ? items.map(function(x){ return '<li><span>' + esc(x[0]) + '</span><span class="n">' + x[1] + '</span></li>'; }).join('') : '<li class="empty">Jeszcze brak danych</li>';
-}
-function plDate(s){
-  if(!s) return '';
-  var m = ['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
-  var p = String(s).slice(0,10).split('-');
-  return p.length === 3 ? (+p[2]) + ' ' + m[+p[1]-1] + ' ' + p[0] : s;
-}
-
-document.querySelectorAll('nav button').forEach(function(b){
-  b.addEventListener('click', function(){
-    document.querySelectorAll('nav button').forEach(function(x){ x.classList.toggle('on', x === b); });
-    ['stats','rabaty','baza'].forEach(function(t){ $('tab-' + t).hidden = t !== b.dataset.tab || !DATA; });
+// ---------- zakładki ----------
+var TAB = 'stats';
+function showTab(t, animate){
+  TAB = t;
+  $$('.menu button, .tabbar button').forEach(function(x){ x.classList.toggle('on', x.dataset.tab === t); });
+  ['stats','rabaty','baza'].forEach(function(k){
+    var sec = $('tab-' + k);
+    sec.hidden = k !== t || !DATA;
+    if (k === t && animate) replay(sec);
   });
+  if (t === 'stats' && STATS) drawChart();
+}
+function replay(sec){
+  if (REDUCED) return;
+  sec.classList.remove('anim'); void sec.offsetWidth; sec.classList.add('anim');
+  sec.querySelectorAll('.card').forEach(function(c, i){ c.style.setProperty('--i', i); });
+}
+$$('.menu button, .tabbar button').forEach(function(b){
+  b.addEventListener('click', function(){ if (b.dataset.tab !== TAB) { showTab(b.dataset.tab, true); window.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' }); } });
 });
 
-function render(d){
+// ---------- dane ----------
+var loadingNow = false;
+function loadData(fresh){
+  loadingNow = true;
+  $('refresh').classList.add('spin');
+  if (STATS) $('statsBody').classList.add('skeleton');
+  return api('data', { days: DAYS, fresh: !!fresh }).then(function(r){
+    var first = !DATA;
+    renderLists(r.data);
+    renderStats(r.data.stats);
+    $('loading').hidden = true;
+    if (first) showTab(TAB, true);
+  }).then(function(){ loadingNow = false; $('refresh').classList.remove('spin'); $('statsBody').classList.remove('skeleton'); },
+    function(e){ loadingNow = false; $('refresh').classList.remove('spin'); $('statsBody').classList.remove('skeleton'); throw e; });
+}
+
+$$('#period button').forEach(function(b){
+  b.classList.toggle('on', +b.dataset.d === DAYS);
+  b.addEventListener('click', function(){
+    if (+b.dataset.d === DAYS || loadingNow) return;
+    DAYS = +b.dataset.d;
+    try { localStorage.setItem('rybakowaOkres', DAYS); } catch (e) {}
+    $$('#period button').forEach(function(x){ x.classList.toggle('on', x === b); });
+    loadData(false).catch(function(e){ alert(e); });
+  });
+});
+$('refresh').addEventListener('click', function(){ if (!loadingNow) loadData(true).catch(function(e){ alert(e); }); });
+
+// samo odświeża się co 3 godziny (i po powrocie do karty, jeśli dane są starsze)
+function stale(){ return STATS && Date.now() - STATS.updatedAt > REFRESH_MS; }
+setInterval(function(){ if (TOKEN && DATA && !loadingNow && stale() && !document.hidden) loadData(false).catch(function(){}); }, 5 * 60 * 1000);
+document.addEventListener('visibilitychange', function(){ if (!document.hidden && TOKEN && DATA && !loadingNow && stale()) loadData(false).catch(function(){}); });
+
+// ---------- statystyki ----------
+function countUp(el, to, dec, suffix){
+  suffix = suffix || '';
+  if (REDUCED || !to) { el.textContent = fmt(to, dec) + suffix; return; }
+  var start = performance.now(), dur = 900;
+  (function step(now){
+    var p = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = fmt(to * e, dec) + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  })(start);
+}
+function delta(cur, prev, pts){
+  if (pts) {
+    var dp = Math.round((cur - prev) * 10) / 10;
+    if (!dp) return '<span class="d flat">bez zmian</span>';
+    return '<span class="d ' + (dp > 0 ? 'up' : 'down') + '">' + (dp > 0 ? '▲ +' : '▼ ') + fmt(dp, 1) + ' pkt</span>';
+  }
+  if (!prev && !cur) return '<span class="d flat">bez zmian</span>';
+  if (!prev) return '<span class="d up">▲ nowe</span>';
+  var p = Math.round((cur - prev) / prev * 100);
+  if (!p) return '<span class="d flat">bez zmian</span>';
+  return '<span class="d ' + (p > 0 ? 'up' : 'down') + '">' + (p > 0 ? '▲ +' : '▼ ') + p + '%</span>';
+}
+
+function renderStats(s){
+  STATS = s;
+  var k = s.kpi;
+  $('updated').textContent = 'Dane z ' + plDayShort(s.updatedDay) + ', godz. ' + s.updated + ' · odświeżają się same co 3 godziny';
+  var period = 'vs poprzednie ' + s.days + ' dni';
+  var cards = [
+    { key: 'visits', label: 'Wejścia na stronę', ico: 'eye', hero: true },
+    { key: 'forms', label: 'Wypełnione formularze', ico: 'form' },
+    { key: 'conv', label: 'Skuteczność strony', ico: 'target', dec: 1, suffix: '%', pts: true },
+    { key: 'booking', label: 'Kliknięcia „Umów online”', ico: 'cal' },
+    { key: 'phone', label: 'Kliknięcia w telefon', ico: 'phone' },
+    { key: 'signups', label: 'Zapisy na rabaty', ico: 'heart' }
+  ];
+  $('kpis').innerHTML = cards.map(function(c, i){
+    return '<div class="card kpi' + (c.hero ? ' hero' : '') + '" style="--i:' + i + '"><div class="k-top"><span class="k-label">' + c.label + '</span><span class="k-ico">' + icon(c.ico) + '</span></div>' +
+      '<div class="k-num" data-k="' + c.key + '">0</div><div class="k-foot">' + delta(k[c.key][0], k[c.key][1], c.pts) + '<span>' + period + '</span></div></div>';
+  }).join('');
+  cards.forEach(function(c){ countUp($('kpis').querySelector('[data-k="' + c.key + '"]'), k[c.key][0], c.dec, c.suffix); });
+  $('kpis').querySelector('.kpi:nth-child(3) .k-foot span:last-child').textContent = 'formularze na 100 wejść';
+
+  $('chartSub').textContent = 'Ostatnie ' + s.days + ' dni · razem ' + fmt(k.visits[0]) + ' ' + plural(k.visits[0], 'wejście', 'wejścia', 'wejść');
+  drawChart();
+
+  // ścieżka klientki
+  var top = Math.max(1, s.funnel[0][1]);
+  $('funnel').innerHTML = s.funnel.map(function(f, i){
+    var pc = Math.round(f[1] / top * 100);
+    return '<div class="fn-row"><div class="fn-top"><span>' + esc(f[0]) + '</span><span><b>' + fmt(f[1]) + '</b>' + (i ? '<span class="p">' + pc + '%</span>' : '') + '</span></div>' +
+      '<div class="fn-bar"><i style="--i:' + i + ';width:' + (f[1] ? Math.max(2, pc) : 0) + '%"></i></div></div>';
+  }).join('');
+  var v = s.funnel[0][1], sent = s.funnel[3][1];
+  $('fnNote').hidden = !v;
+  if (v) $('fnNote').textContent = sent
+    ? (function(x){ return x <= 1 ? 'Prawie każda osoba, która weszła na stronę, wysłała formularz.' : 'Formularz wysyła średnio 1 na ' + fmt(x) + ' ' + plural(x, 'osobę', 'osoby', 'osób') + ', które weszły na stronę.'; })(Math.round(v / sent))
+    : 'W tym okresie nikt jeszcze nie wysłał formularza — wejść było ' + fmt(v) + '.';
+
+  // kliknięcia
+  var icons = { 'Umów online': 'cal', 'Telefon': 'phone', 'E-mail': 'mail', 'Instagram': 'ig' };
+  $('clicks').innerHTML = s.contact.map(function(c){
+    return '<div class="click"><span class="c-ico">' + icon(icons[c[0]] || 'ext') + '</span><b>' + fmt(c[1]) + '</b><span>' + esc(c[0]) + '</span></div>';
+  }).join('');
+
+  bars($('lSources'), s.sources, 'Jeszcze brak wejść w tym okresie');
+  bars($('lTreat'), s.treatments, 'Nikt jeszcze nie otwierał opisów zabiegów');
+
+  // urządzenia
+  var colors = { 'Telefon': 'var(--gold)', 'Komputer': 'var(--ink)', 'Tablet': '#D9B9A0' };
+  var dsum = s.devices.reduce(function(a, d){ return a + d[1]; }, 0);
+  $('devStack').innerHTML = s.devices.map(function(d, i){ return '<i style="--i:' + i + ';width:' + (d[1] / dsum * 100) + '%;background:' + (colors[d[0]] || 'var(--mute)') + '"></i>'; }).join('');
+  $('devLegend').innerHTML = dsum ? s.devices.map(function(d){
+    return '<div><i style="background:' + (colors[d[0]] || 'var(--mute)') + '"></i>' + esc(d[0]) + '<b>' + fmt(d[1]) + '</b><em>' + Math.round(d[1] / dsum * 100) + '%</em></div>';
+  }).join('') : '<div class="empty">Jeszcze brak danych</div>';
+
+  // godziny
+  var hmax = Math.max.apply(null, s.hours.concat([1]));
+  var peak = s.hours.indexOf(Math.max.apply(null, s.hours));
+  $('hours').innerHTML = s.hours.map(function(h, i){
+    return '<i class="' + (h && i === peak ? 'top' : '') + '" style="--i:' + i + ';height:' + Math.max(3, h / hmax * 100) + '%" title="' + i + ':00–' + (i + 1) + ':00 · ' + h + ' ' + plural(h, 'wejście', 'wejścia', 'wejść') + '"></i>';
+  }).join('');
+  $('peak').innerHTML = s.hours[peak] ? 'Najwięcej osób wchodzi między <b>' + peak + ':00 a ' + (peak + 1) + ':00</b> — to dobra pora na posty na Instagramie.' : '';
+
+  if (TAB === 'stats' && !$('tab-stats').hidden) replay($('tab-stats'));
+}
+
+function bars(el, items, empty){
+  var sum = items.reduce(function(a, x){ return a + x[1]; }, 0);
+  var max = Math.max.apply(null, items.map(function(x){ return x[1]; }).concat([1]));
+  el.innerHTML = items.length ? items.map(function(x, i){
+    return '<li><div class="b-top"><span>' + esc(x[0]) + '</span><span><b>' + fmt(x[1]) + '</b><em>' + Math.round(x[1] / sum * 100) + '%</em></span></div><div class="track"><i style="--i:' + i + ';width:' + (x[1] / max * 100) + '%"></i></div></li>';
+  }).join('') : '<li class="empty">' + empty + '</li>';
+}
+
+// wykres wejść (SVG rysowany pod szerokość ekranu)
+function niceMax(m){ if (m <= 4) return 4; var p = Math.pow(10, Math.floor(Math.log10(m))); var n = m / p; return (n <= 2 ? 2 : n <= 5 ? 5 : 10) * p; }
+function drawChart(){
+  var el = $('chart'); if (!STATS || !el.offsetWidth) return;
+  var pts = STATS.chart, n = pts.length;
+  var W = el.offsetWidth, H = W < 500 ? 200 : 250, pl = 30, pr = 10, pt = 14, pb = 26;
+  var max = niceMax(Math.max.apply(null, pts.map(function(p){ return p.v; }).concat([1])));
+  var X = function(i){ return pl + (n === 1 ? (W - pl - pr) / 2 : i * (W - pl - pr) / (n - 1)); };
+  var Y = function(v){ return pt + (H - pt - pb) * (1 - v / max); };
+  var line = '';
+  pts.forEach(function(p, i){
+    var x = X(i), y = Y(p.v);
+    if (!i) line = 'M' + x + ',' + y;
+    else { var px = X(i - 1), py = Y(pts[i - 1].v), mx = (px + x) / 2; line += ' C' + mx + ',' + py + ' ' + mx + ',' + y + ' ' + x + ',' + y; }
+  });
+  var area = line + ' L' + X(n - 1) + ',' + Y(0) + ' L' + X(0) + ',' + Y(0) + ' Z';
+  var grid = [0, max / 2, max].map(function(g){ return '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(g) + '" y2="' + Y(g) + '" stroke="#F0EAE0" stroke-dasharray="' + (g ? '3 4' : '0') + '"/><text x="' + (pl - 8) + '" y="' + (Y(g) + 4) + '" text-anchor="end">' + fmt(g) + '</text>'; }).join('');
+  var ticks = n <= 7 ? pts.map(function(_, i){ return i; }) : [0, Math.round((n - 1) / 4), Math.round((n - 1) / 2), Math.round(3 * (n - 1) / 4), n - 1];
+  var xl = ticks.map(function(i){ return '<text x="' + X(i) + '" y="' + (H - 6) + '" text-anchor="' + (i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle') + '">' + (i === n - 1 ? 'dziś' : pts[i].label) + '</text>'; }).join('');
+  var marks = pts.map(function(p, i){ return p.f ? '<circle class="chart-mark" style="animation-delay:' + (900 + i * 12) + 'ms" cx="' + X(i) + '" cy="' + Y(p.v) + '" r="5" fill="#26221E" stroke="#fff" stroke-width="2"/>' : ''; }).join('');
+  el.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' +
+    '<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7AE1E" stop-opacity=".32"/><stop offset="1" stop-color="#E7AE1E" stop-opacity="0"/></linearGradient></defs>' +
+    grid + xl + '<path class="chart-area" d="' + area + '" fill="url(#ga)"/>' +
+    '<path class="chart-line" d="' + line + '" fill="none" stroke="#E7AE1E" stroke-width="2.5" stroke-linecap="round"/>' + marks +
+    '<line id="hoverLine" x1="0" x2="0" y1="' + pt + '" y2="' + Y(0) + '" stroke="#26221E" stroke-opacity=".25" hidden/>' +
+    '<circle id="hoverDot" r="5.5" fill="#E7AE1E" stroke="#fff" stroke-width="2.5" hidden/></svg>' +
+    (STATS.kpi.visits[0] ? '' : '<div class="empty-note">W tym okresie nie było jeszcze wejść na stronę.</div>');
+  var path = el.querySelector('.chart-line');
+  if (path.getTotalLength) path.style.setProperty('--len', Math.ceil(path.getTotalLength()) + 1);
+  var svg = el.querySelector('svg'), tip = $('tip'), hl = $('hoverLine'), hd = $('hoverDot');
+  function move(e){
+    var r = svg.getBoundingClientRect(), cx = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    var i = Math.max(0, Math.min(n - 1, Math.round((cx - pl) / ((W - pl - pr) / Math.max(1, n - 1)))));
+    var p = pts[i], x = X(i), y = Y(p.v);
+    hl.setAttribute('x1', x); hl.setAttribute('x2', x); hl.removeAttribute('hidden');
+    hd.setAttribute('cx', x); hd.setAttribute('cy', y); hd.removeAttribute('hidden');
+    tip.hidden = false;
+    tip.innerHTML = '<div style="opacity:.7">' + plDayShort(p.d) + '</div><b>' + p.v + '</b> ' + plural(p.v, 'wejście', 'wejścia', 'wejść') + (p.f ? '<br>' + p.f + ' ' + plural(p.f, 'formularz', 'formularze', 'formularzy') : '');
+    tip.style.left = Math.max(60, Math.min(W - 60, x)) + 'px'; tip.style.top = y + 'px';
+  }
+  function leave(){ tip.hidden = true; hl.setAttribute('hidden', ''); hd.setAttribute('hidden', ''); }
+  svg.addEventListener('mousemove', move); svg.addEventListener('touchmove', move, { passive: true }); svg.addEventListener('touchstart', move, { passive: true });
+  svg.addEventListener('mouseleave', leave); svg.addEventListener('touchend', function(){ setTimeout(leave, 1500); });
+}
+var rz;
+window.addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(function(){
+  if (!STATS) return;
+  drawChart();
+  var q = document.querySelector('#chart'); q.querySelectorAll('.chart-line,.chart-area,.chart-mark').forEach(function(x){ x.style.animation = 'none'; x.style.strokeDashoffset = 0; x.style.opacity = 1; });
+}, 150); });
+
+// ---------- rabaty i baza ----------
+function renderLists(d){
   DATA = d;
-  $('loading').hidden = true;
-  var active = document.querySelector('nav button.on').dataset.tab;
-  ['stats','rabaty','baza'].forEach(function(t){ $('tab-' + t).hidden = t !== active; });
-
-  $('tToday').textContent = d.tiles.today; $('tWeek').textContent = d.tiles.week; $('tMonth').textContent = d.tiles.month;
-  $('tForms').textContent = d.tiles.forms; $('tContacts').textContent = d.tiles.newContacts;
-  var max = Math.max.apply(null, d.chart.map(function(c){ return c.n; }).concat([1]));
-  $('chart').innerHTML = d.chart.map(function(c){ return '<div class="bar" style="height:' + Math.max(1, Math.round(c.n / max * 100)) + '%" data-t="' + c.day + ': ' + c.n + '"></div>'; }).join('');
-  $('axFrom').textContent = d.chart[0].day;
-  list($('lSources'), d.sources); list($('lDevices'), d.devices); list($('lTreat'), d.treatments);
-
   $('allLabel').textContent = 'Wszyscy zapisani (' + d.subscribed + ')';
   if(!$('rWhat').options.length){
     $('rWhat').innerHTML = '<option>wszystkie zabiegi</option>' + d.treatmentNames.map(function(t){ return '<option>' + esc(t) + '</option>'; }).join('');
@@ -384,10 +841,9 @@ function render(d){
   $('emails').innerHTML = d.contacts.filter(function(c){ return c.email; }).map(function(c){ return '<option value="' + esc(c.email) + '">' + esc(c.name) + '</option>'; }).join('');
   $('codesBody').innerHTML = d.codes.length ? d.codes.map(function(c){
     var cls = c.status === 'Wykorzystany' ? 'used' : 'yes';
-    return '<tr><td><b>' + esc(c.code) + '</b></td><td>' + esc(c.name || '') + '<br><span style="color:var(--soft)">' + esc(c.email) + '</span></td><td>' + esc(c.value) + '<br><span style="color:var(--soft)">' + esc(c.what) + '</span></td><td>' + esc(plDate(c.until)) + '</td><td><span class="pill ' + cls + '">' + esc(c.status) + '</span></td></tr>';
-  }).join('') : '<tr><td colspan="5" class="empty">Jeszcze nie wysłano żadnego rabatu.</td></tr>';
-
-  $('bAll').textContent = d.contacts.length; $('bYes').textContent = d.subscribed;
+    return '<tr><td><b>' + esc(c.code) + '</b><div class="muted">do ' + esc(plDate(c.until)) + '</div></td><td>' + esc(c.name || '') + '<div class="muted">' + esc(c.email) + '</div></td><td>' + esc(c.value) + '<div class="muted">' + esc(c.what) + '</div></td><td><span class="pill ' + cls + '">' + esc(c.status) + '</span></td></tr>';
+  }).join('') : '<tr><td colspan="4" class="empty">Jeszcze nie wysłano żadnego rabatu.</td></tr>';
+  $('bAll').textContent = fmt(d.contacts.length); $('bYes').textContent = fmt(d.subscribed);
   renderBase();
 }
 
@@ -396,16 +852,15 @@ function renderBase(){
   var q = $('bSearch').value.trim().toLowerCase();
   var rows = DATA.contacts.filter(function(c){ return !q || (c.name + ' ' + c.email + ' ' + c.phone).toLowerCase().indexOf(q) >= 0; });
   $('baseBody').innerHTML = rows.length ? rows.map(function(c){
-    return '<tr><td>' + esc(c.name || '—') + '</td><td>' + esc(c.email) + (c.phone ? '<br><span style="color:var(--soft)">' + esc(c.phone) + '</span>' : '') + '</td><td><span class="pill ' + (c.ok ? 'yes' : '') + '">' + (c.ok ? 'Tak' : 'Nie') + '</span></td><td>' + esc(c.source) + '</td><td>' + esc(String(c.added).slice(0,10)) + '</td></tr>';
-  }).join('') : '<tr><td colspan="5" class="empty">Brak osób.</td></tr>';
+    return '<tr><td><b>' + esc(c.name || '—') + '</b><div class="muted">' + esc(plDate(c.added)) + '</div></td><td>' + esc(c.email) + (c.phone ? '<div class="muted">' + esc(c.phone) + '</div>' : '') + '</td><td><span class="pill ' + (c.ok ? 'yes' : '') + '">' + (c.ok ? 'Tak' : 'Nie') + '</span></td><td class="muted">' + esc(c.source) + '</td></tr>';
+  }).join('') : '<tr><td colspan="4" class="empty">Brak osób.</td></tr>';
 }
 $('bSearch').addEventListener('input', renderBase);
 
-// rabaty
 $('rUntil').value = new Date(Date.now() + 30 * 864e5).toISOString().slice(0,10);
-document.querySelectorAll('.chip').forEach(function(c){ c.addEventListener('click', function(){ $('rValue').value = c.dataset.v; }); });
+$$('.chip').forEach(function(c){ c.addEventListener('click', function(){ $('rValue').value = c.dataset.v; }); });
 function target(){ return document.querySelector('input[name=target]:checked').value; }
-document.querySelectorAll('input[name=target]').forEach(function(r){ r.addEventListener('change', function(){ $('oneFields').hidden = target() === 'all'; }); });
+$$('input[name=target]').forEach(function(r){ r.addEventListener('change', function(){ $('oneFields').hidden = target() === 'all'; }); });
 $('rEmail').addEventListener('change', function(){
   var c = DATA && DATA.contacts.filter(function(x){ return x.email === $('rEmail').value.trim().toLowerCase(); })[0];
   if(c && c.name && !$('rName').value) $('rName').value = c.name;
@@ -422,12 +877,13 @@ $('rSend').addEventListener('click', function(){
   var o = offer();
   var who = o.target === 'all' ? 'wszystkich zapisanych (' + DATA.subscribed + ' os.)' : (o.email || '?');
   if(!confirm('Wysłać rabat ' + (o.value || '') + ' do: ' + who + '?')) return;
-  var b = this; b.disabled = true; b.textContent = 'Wysyłam…'; msg($('rMsg'), '');
+  var b = this; b.disabled = true; msg($('rMsg'), '');
   api('send', { offer: o }).then(function(r){
-    render(r.data);
-    msg($('rMsg'), 'Wysłano: ' + r.data.sentCount + (r.data.sentCount === 1 ? ' mail' : ' maile') + '. Kody są na liście poniżej.', true);
+    renderLists(r.data);
+    var n = r.data.sentCount;
+    msg($('rMsg'), 'Wysłano ' + n + ' ' + plural(n, 'mail', 'maile', 'maili') + '. Kody są na liście „Ostatnio wysłane”.', true);
     $('rName').value = ''; $('rEmail').value = ''; $('rNote').value = ''; $('rFrame').hidden = true;
-  }).catch(function(e){ msg($('rMsg'), e, false); }).then(function(){ b.disabled = false; b.textContent = 'Wyślij rabat'; });
+  }).catch(function(e){ msg($('rMsg'), e, false); }).then(function(){ b.disabled = false; });
 });
 
 function showCode(r){
@@ -437,13 +893,13 @@ function showCode(r){
   box.innerHTML = '<b class="big">' + esc(r.value) + '</b> · ' + esc(r.what) + '<br>' +
     'Kod <b>' + esc(r.code) + '</b> dla ' + esc(r.name || r.email) + '<br>' +
     'Ważny do ' + esc(plDate(r.until)) + (r.expired ? ' <span class="pill">po terminie</span>' : '') + '<br>' +
-    (used ? '<span class="pill used">Wykorzystany ' + esc(String(r.usedAt).slice(0,10)) + '</span>'
-          : '<span class="pill yes">Niewykorzystany</span> &nbsp;<button class="btn" id="cUse" style="padding:9px 14px;margin-top:8px">Oznacz jako wykorzystany</button>');
+    (used ? '<span class="pill used">Wykorzystany ' + esc(plDate(r.usedAt)) + '</span>'
+          : '<span class="pill yes">Niewykorzystany</span><div style="margin-top:10px"><button type="button" class="btn gold" id="cUse">Oznacz jako wykorzystany</button></div>');
   var u = $('cUse');
   if(u) u.addEventListener('click', function(){
     u.disabled = true;
-    api('code', { code: r.code, use: true }).then(function(x){ showCode(x.result); return api('data'); })
-      .then(function(x){ render(x.data); }).catch(function(e){ alert(e); });
+    api('code', { code: r.code, use: true }).then(function(x){ showCode(x.result); return api('data', { days: DAYS }); })
+      .then(function(x){ renderLists(x.data); }).catch(function(e){ alert(e); });
   });
 }
 $('cCheck').addEventListener('click', function(){
@@ -452,15 +908,14 @@ $('cCheck').addEventListener('click', function(){
 });
 $('cCode').addEventListener('keydown', function(e){ if(e.key === 'Enter') $('cCheck').click(); });
 
-// baza
 $('aAdd').addEventListener('click', function(){
   var b = this; b.disabled = true; msg($('aMsg'), '');
   api('addContact', { contact: { name: $('aName').value, email: $('aEmail').value, phone: $('aPhone').value, ok: $('aOk').checked } })
-    .then(function(r){ render(r.data); msg($('aMsg'), 'Dodano do bazy.', true); $('aName').value = $('aEmail').value = $('aPhone').value = ''; $('aOk').checked = false; })
+    .then(function(r){ renderLists(r.data); msg($('aMsg'), 'Dodano do bazy.', true); $('aName').value = $('aEmail').value = $('aPhone').value = ''; $('aOk').checked = false; })
     .catch(function(e){ msg($('aMsg'), e, false); }).then(function(){ b.disabled = false; });
 });
 
-// start
+// ---------- start ----------
 if (TOKEN && !invite) enter(TOKEN);
 else {
   showGate('loading');
